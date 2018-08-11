@@ -1,4 +1,4 @@
-package graphics;
+package game;
 
 import java.awt.Graphics;
 import java.util.LinkedList;
@@ -7,12 +7,16 @@ import java.util.stream.Collectors;
 
 //Cycles through every GameObject and renders them
 
-public class Handler {
+public class Controller {
 	
 	LinkedList<GameObject> object = new LinkedList<GameObject>();
 	
 	public void tick(){
 		object.forEach(o -> o.tick() );
+	}
+	
+	public void render(){
+		
 	}
 
 	public void render(Graphics g){

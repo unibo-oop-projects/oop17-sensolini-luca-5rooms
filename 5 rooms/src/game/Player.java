@@ -1,4 +1,4 @@
-package graphics;
+package game;
 
 import java.awt.Color;
 import java.awt.Graphics;
@@ -46,4 +46,7 @@ public class Player extends GameObject {
 		}
 	}
 
+	public void keyReleased(int k) {
+		
+	}
 }

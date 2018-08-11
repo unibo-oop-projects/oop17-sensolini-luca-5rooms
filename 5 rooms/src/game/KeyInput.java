@@ -1,13 +1,13 @@
-package graphics;
+package game;
 
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
 public class KeyInput extends KeyAdapter{
 	
-	private Handler handler;
+	private Controller handler;
 
-	public KeyInput(Handler handler) {
+	public KeyInput(Controller handler) {
 		this.handler = handler;
 	}
 	
@@ -18,6 +18,7 @@ public class KeyInput extends KeyAdapter{
 	
 	public void keyReleased(KeyEvent e){
 		int key = e.getKeyCode();
+		handler.object.forEach(o -> o.keyReleased(key));
 	}
 
 }

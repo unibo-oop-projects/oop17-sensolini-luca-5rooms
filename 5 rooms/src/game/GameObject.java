@@ -1,4 +1,4 @@
-package graphics;
+package game;
 
 import java.awt.Graphics;
 
@@ -19,6 +19,8 @@ public abstract class GameObject {
 	public abstract void render(Graphics g);
 	
 	public abstract void keyPressed(int k);
+	
+	public abstract void keyReleased(int k);
 	
 	public void setX(int x){
 		this.x = x;

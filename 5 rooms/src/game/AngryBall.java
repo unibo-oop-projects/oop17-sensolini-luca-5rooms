@@ -1,4 +1,4 @@
-package graphics;
+package game;
 
 import java.awt.Color;
 import java.awt.Graphics;
@@ -9,10 +9,10 @@ public class AngryBall extends GameObject {
 	private static final int YSPEED = 1;
 	
 	
-	private final Handler handler;
+	private final Controller handler;
 	private final GameObject player;
 
-	public AngryBall(int x, int y, ID id, Handler handler) {
+	public AngryBall(int x, int y, ID id, Controller handler) {
 		super(x, y, id);
 		this.handler = handler;
 		player = handler.getObject(ID.Player).get(0);
@@ -45,6 +45,10 @@ public class AngryBall extends GameObject {
 		
 	}
 	
+	public void keyReleased(int k) {
+		
+	}
+	
 	private void homeIn() {
 		if(player.x > this.x) velX += XSPEED;
 		else if (player.x < this.x) velX -= XSPEED;
@@ -53,5 +57,6 @@ public class AngryBall extends GameObject {
 		else if (player.y < this.y) velY -= YSPEED;
 	}
 	
+
 
 }

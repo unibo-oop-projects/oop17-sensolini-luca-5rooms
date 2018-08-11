@@ -1,27 +1,27 @@
-package graphics;
+package game;
 
 import java.awt.Canvas;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
 
-public class Game extends Canvas implements Runnable{
-	
-	private static final long serialVersionUID = -7296007348688025657L;
-	private static final int WIDTH = 640, HEIGHT = WIDTH / 12 * 9;
-	
+public class Game extends Canvas implements Runnable {
+    private static final long serialVersionUID = -7296007348688025657L;
+    private static final int WIDTH = 640, HEIGHT = WIDTH / 12 * 9;
+
 	private Thread thread;
 	private boolean running = false;
-	private Handler handler;
-	
+	private Controller handler;
+	private HUD hud;
+
 	public Game (){
-		handler = new Handler(); //handles graphics and ticks
+		handler = new Controller(); //handles graphics and ticks
 		this.addKeyListener(new KeyInput(handler)); //listens for key inputs
-		
-		new Window(WIDTH, HEIGHT, "Let's build a game!", this);
-		
+
+		new Window(WIDTH, HEIGHT, "5 Rooms", this);
+		hud = new HUD();
 		handler.addObject(new Player(WIDTH/2-32, HEIGHT/2-32, ID.Player));
-		handler.addObject(new AngryBall(0, 0, ID.Enemy, handler));
+		handler.addObject(new AngryBall(0, 0, ID.Enemy, handler));	
 	}
 
 	public synchronized void start(){
@@ -29,7 +29,7 @@ public class Game extends Canvas implements Runnable{
 		thread.start();
 		running = true;
 	}
-	
+
 	public synchronized void stop(){
 		try{
 			thread.join();
@@ -71,6 +71,7 @@ public class Game extends Canvas implements Runnable{
 	
 	private void tick(){
 		handler.tick();
+		hud.tick();
 	}
 	
 	private void render(){
@@ -86,9 +87,14 @@ public class Game extends Canvas implements Runnable{
 		g.fillRect(0, 0, WIDTH, HEIGHT);
 		
 		handler.render(g);
+		hud.render(g);
 		
 		g.dispose();
 		bs.show();
+	}
+	
+	public int startGame(MiniGame game){
+		return 1;
 	}
 
 
