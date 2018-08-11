@@ -1,26 +1,24 @@
 package game;
 
-import java.awt.Graphics;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
+
+import model.Model;
+import view.View;
 
 //Cycles through every GameObject and renders them
 
 public class Controller {
 	
-	LinkedList<GameObject> object = new LinkedList<GameObject>();
+	private final View view;
+	private final Model model;
 	
-	public void tick(){
-		object.forEach(o -> o.tick() );
-	}
+	private LinkedList<GameObject> object = new LinkedList<GameObject>();
 	
-	public void render(){
-		
-	}
-
-	public void render(Graphics g){
-		object.forEach(o -> o.render(g) );
+	public Controller(){
+		view = new View(this);
+		model = new Model(this);
 	}
 	
 	public void addObject(GameObject object){
@@ -33,5 +31,17 @@ public class Controller {
 	
 	public List<GameObject> getObject(ID id) {
 		return object.stream().filter(o -> o.id == id).collect(Collectors.toList());
+	}
+	
+	public List<GameObject> getAll(){
+		return object;
+	}
+	
+	public void keyPressed(int key){
+		model.keyPressed(key);
+	}
+	
+	public void keyReleased(int key){
+		model.keyReleased(key);
 	}
 }

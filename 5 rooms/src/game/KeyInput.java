@@ -13,12 +13,12 @@ public class KeyInput extends KeyAdapter{
 	
 	public void keyPressed(KeyEvent e){
 		int key = e.getKeyCode();
-		handler.object.forEach(o -> o.keyPressed(key));
+		handler.keyPressed(key);
 	}
 	
 	public void keyReleased(KeyEvent e){
 		int key = e.getKeyCode();
-		handler.object.forEach(o -> o.keyReleased(key));
+		handler.keyReleased(key);
 	}
 
 }
