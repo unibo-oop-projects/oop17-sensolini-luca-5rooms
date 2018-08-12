@@ -14,6 +14,7 @@ public class View extends Canvas implements Runnable {
 
 	private static final long serialVersionUID = 6688505729253666938L;
 	private static final int WIDTH = 640, HEIGHT = WIDTH / 12 * 9;
+	private static final int MILLISECONDSPERDRAW = 40;
 	
 	private final Controller controller;
 	
@@ -46,13 +47,17 @@ public class View extends Canvas implements Runnable {
 		
 	}
 	
-	public void run(){
+	public synchronized void run(){
 		this.requestFocus();
 		
-		
-		while(running){	
-			if(running) render();
+		while(running){
+			render();
+			try {
+				this.wait(MILLISECONDSPERDRAW);
+			}catch(Exception e){
+				e.printStackTrace();
 			}
+		}
 		stop();
 	}
 	

@@ -19,6 +19,5 @@ public class HUD {
 		g.setColor(Color.LIGHT_GRAY);
 		g.fillRect(15, 15, 200, 32);
 		g.drawString("Scritta", 15, 15);
-		
 	}
 }
