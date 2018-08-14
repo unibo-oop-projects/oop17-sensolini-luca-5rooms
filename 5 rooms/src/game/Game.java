@@ -1,21 +1,26 @@
 package game;
 
-import java.awt.Canvas;
+import javax.swing.JFrame;
 
-public class Game extends Canvas implements Runnable {
+import minigames.MiniGame;
+
+public class Game extends JFrame implements Runnable {
     private static final long serialVersionUID = -7296007348688025657L;
-    private static final int WIDTH = 640, HEIGHT = WIDTH / 12 * 9;
+    //private static final int WIDTH = 640, HEIGHT = WIDTH / 12 * 9;
 
 	private Thread thread;
 	private boolean running = false;
 	private Controller handler;
+	private Menù menu;
 
 	public Game (){
+		menu = new Menù();
 		handler = new Controller(); //handles graphics and ticks
-
 		//new Window(WIDTH, HEIGHT, "5 Rooms", this);
-		handler.addObject(new Player(WIDTH/2-32, HEIGHT/2-32, ID.Player));
-		handler.addObject(new AngryBall(0, 0, ID.Enemy, handler));	
+		this.add(handler.getView());
+		
+		//handler.addObject(new Player(WIDTH/2-32, HEIGHT/2-32, ID.Player));
+		//handler.addObject(new AngryBall(0, 0, ID.Enemy, handler));	
 	}
 
 	public synchronized void start(){

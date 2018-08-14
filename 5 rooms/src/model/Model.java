@@ -1,7 +1,7 @@
 package model;
 
 import game.Controller;
-import game.MiniGame;
+import minigames.MiniGame;
 
 public class Model implements Runnable{
 	

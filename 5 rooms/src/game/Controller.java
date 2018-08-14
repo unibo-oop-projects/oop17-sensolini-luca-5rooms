@@ -44,4 +44,12 @@ public class Controller {
 	public void keyReleased(int key){
 		model.keyReleased(key);
 	}
+	
+	public View getView(){
+		return view;
+	}
+	
+	public Model getModel(){
+		return model;
+	}
 }

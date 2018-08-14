@@ -8,13 +8,10 @@ public class AngryBall extends GameObject {
 	private static final int XSPEED = 1;
 	private static final int YSPEED = 1;
 	
-	
-	private final Controller handler;
 	private final GameObject player;
 
 	public AngryBall(int x, int y, ID id, Controller handler) {
 		super(x, y, id);
-		this.handler = handler;
 		player = handler.getObject(ID.Player).get(0);
 	}
 
