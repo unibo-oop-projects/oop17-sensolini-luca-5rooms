@@ -14,12 +14,13 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
+import minigames.CubeInvaders;
 import minigames.MiniGame;
 import minigames.MiniGameFactory;
 
 public class Menù extends JFrame {
 
-	public Menù() throws HeadlessException {
+	public Menù(Controller controller) throws HeadlessException {
 		// Inizializzazione base
 		this.setSize(500, 500);
 		this.setLocationRelativeTo(null);

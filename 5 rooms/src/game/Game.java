@@ -14,7 +14,7 @@ public class Game extends JFrame implements Runnable {
 	private Menù menu;
 
 	public Game (){
-		menu = new Menù();
+		menu = new Menù(handler);
 		handler = new Controller(); //handles graphics and ticks
 		//new Window(WIDTH, HEIGHT, "5 Rooms", this);
 		this.add(handler.getView());

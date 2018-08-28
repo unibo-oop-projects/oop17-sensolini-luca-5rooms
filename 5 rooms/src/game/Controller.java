@@ -11,6 +11,9 @@ import view.View;
 
 public class Controller {
 	
+	//singleton instance
+	private static Controller INSTANCE;
+	
 	private final View view;
 	private final Model model;
 	
@@ -20,6 +23,13 @@ public class Controller {
 		view = new View(this);
 		model = new Model(this);
 	}
+	
+	public static Controller getInstance(){
+        if(INSTANCE == null){
+        	INSTANCE = new Controller();
+        }
+        return INSTANCE;
+    }
 	
 	public void addObject(GameObject object){
 		this.object.add(object);
