@@ -22,6 +22,7 @@ public class Controller {
 	public Controller(){
 		view = new View(this);
 		model = new Model(this);
+		//view.start();
 	}
 	
 	public static Controller getInstance(){

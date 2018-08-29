@@ -11,13 +11,13 @@ public class Game extends JFrame implements Runnable {
 	private Thread thread;
 	private boolean running = false;
 	private Controller handler;
-	private Menù menu;
+	private Menu menu;
 
 	public Game (){
-		menu = new Menù(handler);
+		menu = new Menu(handler);
 		handler = new Controller(); //handles graphics and ticks
 		//new Window(WIDTH, HEIGHT, "5 Rooms", this);
-		this.add(handler.getView());
+		//this.add(handler.getView());
 		
 		//handler.addObject(new Player(WIDTH/2-32, HEIGHT/2-32, ID.Player));
 		//handler.addObject(new AngryBall(0, 0, ID.Enemy, handler));	

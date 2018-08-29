@@ -5,6 +5,8 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.image.BufferStrategy;
 
+import javax.swing.JFrame;
+
 import game.Controller;
 import game.HUD;
 import game.Window;
@@ -25,10 +27,10 @@ public class View extends Canvas implements Runnable {
 
 	public View (Controller controller){
 		this.controller = controller;
-		new Window(WIDTH, HEIGHT, "5 Rooms", this);
+		JFrame frame = new JFrame();
+		frame.add(new Window(WIDTH, HEIGHT, "5 Rooms", this));
 		hud = new HUD();
 		this.addKeyListener(new KeyInput(controller));
-		this.start();
 	}
 
 	public synchronized void start(){
@@ -73,7 +75,7 @@ public class View extends Canvas implements Runnable {
 		g.setColor(Color.black);
 		g.fillRect(0, 0, WIDTH, HEIGHT);
 		
-		controller.getAll().forEach(o -> o.render(g)); //non è questo a fare bottle neck
+		controller.getAll().forEach(o -> o.render(g)); //non ï¿½ questo a fare bottle neck
 		hud.render(g);
 		
 		g.dispose();
