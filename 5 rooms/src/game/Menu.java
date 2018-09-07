@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.awt.GraphicsConfiguration;
 import java.awt.HeadlessException;
+import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -35,28 +36,23 @@ public class Menu extends JFrame {
 		
 		final ActionListener valListener = e -> {
 			Minigames.StartGame(GAMES_ID.Cube_Invaders);
-         /*   JButton jb = (JButton) e.getSource();
-            jb.setEnabled(false);
-            try {
-                Model.Result res = model.numberDrawn(Integer.parseInt(jb.getText()));
-                if (res == Model.Result.TOMBOLINA) {
-                    JOptionPane.showMessageDialog(this, "TOMBOLINA");
-                    System.exit(0);
-                }
-                if (res == Model.Result.AMBO) {
-                    JOptionPane.showMessageDialog(this, "AMBO");
-                }
-            } catch (Exception ex) {
-                JOptionPane.showMessageDialog(this, "ERRORE: " + ex.getMessage());
-            }*/
         };
-		//factory.allOrdered().forEach(g -> g.getName());//.forEach(n -> mainP.add(new JButton(n)));
-		//        List<JButton> buttonValues = model.getValues().stream().map(String::valueOf).map(JButton::new).collect(Collectors.toList());
-		List<JButton> buttonValues = factory.allOrdered().stream().map(g -> g.getName()).map(JButton::new).collect(Collectors.toList());
-        buttonValues.forEach(b -> {
-            b.addActionListener(valListener);
-            mainP.add(b);
-        });
+		List<JButton> buttonValues = factory.allNames().
+				                             stream().
+				                             map(s -> new JButton(s)).
+				                             peek(b -> b.addActionListener(new ActionListener(){
+				                 				
+				                 				public void actionPerformed(ActionEvent e) { 
+				                 					Minigames.StartGame(GAMES_ID.valueOf(b.getText())); 
+				                 				}
+				                 				
+				                 			})).
+				                             peek(b -> mainP.add(b)).
+				                             collect(Collectors.toList());
+		
+		//Non posso fare questa operazione con Peek e streams, causa stack overflow
+		
+ 
 		this.getContentPane().add(BorderLayout.CENTER,mainP);
 
 		this.setVisible(true);
