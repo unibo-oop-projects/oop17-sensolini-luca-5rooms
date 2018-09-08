@@ -13,7 +13,7 @@ import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
-import game.Minigames.GAMES_ID;
+import minigames.MiniGameFactory.GAMES_ID;
 import minigames.MiniGameFactory;
 
 public class Menu extends JFrame {
@@ -34,16 +34,13 @@ public class Menu extends JFrame {
 
 		JPanel mainP = new JPanel(new FlowLayout());
 		
-		final ActionListener valListener = e -> {
-			Minigames.StartGame(GAMES_ID.Cube_Invaders);
-        };
 		List<JButton> buttonValues = factory.allNames().
 				                             stream().
 				                             map(s -> new JButton(s)).
 				                             peek(b -> b.addActionListener(new ActionListener(){
 				                 				
 				                 				public void actionPerformed(ActionEvent e) { 
-				                 					Minigames.StartGame(GAMES_ID.valueOf(b.getText())); 
+				                 					factory.StartGame(GAMES_ID.valueOf(b.getText()), 10); 
 				                 				}
 				                 				
 				                 			})).

@@ -12,7 +12,7 @@ import view.View;
 public class Controller {
 	
 	//singleton instance
-	private static Controller INSTANCE;
+	public static Controller INSTANCE;
 	
 	private final View view;
 	private final Model model;

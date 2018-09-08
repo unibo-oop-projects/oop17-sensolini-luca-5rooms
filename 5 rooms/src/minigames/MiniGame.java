@@ -5,7 +5,7 @@ import game.Controller;
 public interface MiniGame {
 	
 	
-	public int StartGame(Controller controller);
+	public int StartGame();
 	
 	public String getName();
 	

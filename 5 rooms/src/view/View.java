@@ -12,7 +12,7 @@ import game.HUD;
 import game.Window;
 import game.KeyInput;
 
-public class View extends Canvas implements Runnable {
+public class View extends Canvas implements Runnable, ViewInterface {
 
 	private static final long serialVersionUID = 6688505729253666938L;
 	private static final int WIDTH = 640, HEIGHT = WIDTH / 12 * 9;
@@ -63,7 +63,7 @@ public class View extends Canvas implements Runnable {
 		stop();
 	}
 	
-	private void render(){
+	public void render(){
 		BufferStrategy bs = this.getBufferStrategy();
 		if(bs == null){
 			this.createBufferStrategy(3);
