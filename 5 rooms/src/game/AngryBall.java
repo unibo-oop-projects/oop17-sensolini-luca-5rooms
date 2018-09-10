@@ -8,15 +8,19 @@ public class AngryBall extends GameObject {
 	private static final int XSPEED = 1;
 	private static final int YSPEED = 1;
 	
-	private final GameObject player;
+	private GameObject player;
 
-	public AngryBall(int x, int y, ID id, Controller handler) {
+	public AngryBall(int x, int y, ID id) {
 		super(x, y, id);
-		player = handler.getObject(ID.Player).get(0);
+		
 	}
 
 	@Override
 	public void tick() {
+		
+		if(player == null){
+			player = Controller.getInstance().getObject(ID.Player).get(0);
+		}
 		
 		homeIn();
 		x += velX;

@@ -27,6 +27,10 @@ public class MiniGameImpl implements MiniGame {
 		return 0;
 	}
 	
+	public String asString() {
+		return gObjects.toString();
+	}
+	
 	public void addObject(GameObject o) {
 		gObjects.add(o);
 	}

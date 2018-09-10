@@ -29,7 +29,7 @@ public class MiniGameFactory {
 			Random rand = new Random();
 			int  n = rand.nextInt(1000) + 1;
 			for(int i = difficulty; i > 0; i--)
-			game.addObject(new AngryBall(rand.nextInt(800) + 1, rand.nextInt(700) + 1, ID.Enemy, Controller.getInstance()));
+				game.addObject(new AngryBall(rand.nextInt(800), rand.nextInt(700), ID.Enemy));
 			game.StartGame();
 		}
 			

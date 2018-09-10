@@ -40,7 +40,7 @@ public class Menu extends JFrame {
 				                             peek(b -> b.addActionListener(new ActionListener(){
 				                 				
 				                 				public void actionPerformed(ActionEvent e) { 
-				                 					factory.StartGame(GAMES_ID.valueOf(b.getText()), 10); 
+				                 					factory.StartGame(GAMES_ID.valueOf(b.getText()), 10);
 				                 				}
 				                 				
 				                 			})).
