@@ -15,7 +15,7 @@ public class Game extends JFrame implements Runnable {
 
 	public Game (){
 		menu = new Menu(handler);
-		handler = new Controller(); 
+		handler = Controller.getInstance(); 
 	}
 
 	public synchronized void start(){

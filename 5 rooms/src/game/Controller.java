@@ -12,14 +12,14 @@ import view.View;
 public class Controller {
 	
 	//singleton instance
-	public static Controller INSTANCE;
+	private static Controller INSTANCE = null;
 	
 	private final View view;
 	private final Model model;
 	
 	private LinkedList<GameObject> object = new LinkedList<GameObject>();
 	
-	public Controller(){
+	private Controller(){
         if (INSTANCE != null){
             throw new RuntimeException("Use getInstance() method to get the single instance of this class.");
         } else {
