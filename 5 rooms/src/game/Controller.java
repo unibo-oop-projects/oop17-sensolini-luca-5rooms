@@ -20,9 +20,12 @@ public class Controller {
 	private LinkedList<GameObject> object = new LinkedList<GameObject>();
 	
 	public Controller(){
-		view = new View(this);
-		model = new Model(this);
-		//view.start();
+        if (INSTANCE != null){
+            throw new RuntimeException("Use getInstance() method to get the single instance of this class.");
+        } else {
+        	view = new View(this);
+    		model = new Model(this);
+        }
 	}
 	
 	public static Controller getInstance(){
