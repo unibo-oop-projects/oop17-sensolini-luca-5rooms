@@ -31,7 +31,7 @@ public class MiniGameFactory {
 			for(int i = difficulty; i > 0; i--)
 			game.addObject(new AngryBall(rand.nextInt(800) + 1, rand.nextInt(700) + 1, ID.Enemy, Controller.getInstance()));
 			game.StartGame();
-		}
+		} 
 			
 	}		
 
