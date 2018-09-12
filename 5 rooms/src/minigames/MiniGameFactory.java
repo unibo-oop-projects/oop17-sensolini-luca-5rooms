@@ -12,33 +12,40 @@ public class MiniGameFactory {
 
 	private static final int PWIDTH = 640, PHEIGHT = PWIDTH / 12 * 9;
 	
-	private final LinkedList<MiniGame> list;
-	
 	public enum GAMES_ID{
 		
 		Cube_Invaders(),
 		Simon_says();
 	}
 	
-	
-	
-	public static void StartGame(GAMES_ID id, int difficulty){
+	public void StartGame(GAMES_ID id, int difficulty){
 		if(id == GAMES_ID.Cube_Invaders) {
-			MiniGameImpl game = new MiniGameImpl();
-			game.addObject(new Player(PWIDTH/2-32, PHEIGHT/2-32, ID.Player));
-			Random rand = new Random();
-			int  n = rand.nextInt(1000) + 1;
-			for(int i = difficulty; i > 0; i--)
-				game.addObject(new AngryBall(rand.nextInt(800), rand.nextInt(700), ID.Enemy));
+			MiniGameImpl game = CreateGame(GAMES_ID.Cube_Invaders, 10);
 			game.StartGame();
 		} 
 			
 	}		
 
-	public MiniGameFactory() {
-		list = new LinkedList();
+	//SE VOLETE CREARE UN NUOVO GIOCO DOVETE CREARE UN METODO NUOVO COME QUESTO QUI SOTTO
+	public MiniGameImpl CubeInvaders(int difficulty){
+		MiniGameImpl game = new MiniGameImpl();
+		game.addObject(new Player(PWIDTH/2-32, PHEIGHT/2-32, ID.Player));
+		Random rand = new Random();
+		int  n = rand.nextInt(1000) + 1;
+		for(int i = difficulty; i > 0; i--)
+			game.addObject(new AngryBall(rand.nextInt(800), rand.nextInt(700), ID.Enemy));
+		return game;
 	}
-
+	
+	//UNA VOLTA CREATO UN NUOVO METODO DI GIOCO DOVETE AGGIUNGERE UNA CHIAMATA AD ESSO QUI SOTTO (switch == id)
+	public MiniGameImpl CreateGame(GAMES_ID id, int difficulty){
+		switch(id.ordinal()){
+		case 0:
+			return CubeInvaders(difficulty);
+		default:
+			return CubeInvaders(difficulty);
+		}
+	}
 	
 	public LinkedList<String> allNames() {
 		LinkedList<String> names = new LinkedList<String>();
