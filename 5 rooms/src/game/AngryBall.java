@@ -35,7 +35,7 @@ public class AngryBall extends GameObject {
 
 	@Override
 	public void render(Graphics g) {
-		g.setColor(Color.white);
+		g.setColor(Color.red);
 		g.fillRect(x, y, 32, 32);
 
 	}
