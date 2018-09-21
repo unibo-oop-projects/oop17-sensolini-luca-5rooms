@@ -3,6 +3,7 @@ package view;
 import java.awt.Canvas;
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.event.MouseListener;
 import java.awt.image.BufferStrategy;
 
 import javax.swing.JFrame;
@@ -18,6 +19,7 @@ public class View extends Canvas implements Runnable, ViewInterface {
 	private static final int MILLISECONDSPERDRAW = 40;
 	
 	private final Controller controller;
+	private final KeyInput input;
 	
 	private Thread thread;
 	private boolean running = false;
@@ -26,7 +28,10 @@ public class View extends Canvas implements Runnable, ViewInterface {
 		this.controller = controller;
 		JFrame frame = new JFrame();
 		frame.add(new Window(WIDTH, HEIGHT, "5 Rooms", this));
-		this.addKeyListener(new KeyInput(controller));
+		input = new KeyInput(controller);
+		this.addKeyListener(input);
+		this.addMouseMotionListener(input);
+		this.addMouseListener(input);
 	}
 
 	public synchronized void start(){

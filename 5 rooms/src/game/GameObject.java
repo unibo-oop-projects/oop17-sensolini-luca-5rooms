@@ -1,6 +1,8 @@
 package game;
 
 import java.awt.Graphics;
+import java.awt.Rectangle;
+import java.awt.event.MouseEvent;
 
 public abstract class GameObject {
 
@@ -21,6 +23,14 @@ public abstract class GameObject {
 	public abstract void keyPressed(int k);
 	
 	public abstract void keyReleased(int k);
+	
+	public abstract void mouseDragged(MouseEvent e);
+
+	public abstract void mouseMoved(MouseEvent e);
+	
+	public abstract void mouseClicked(MouseEvent e);
+	
+	public abstract Rectangle getBounds();
 	
 	public void setX(int x){
 		this.x = x;

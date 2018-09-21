@@ -1,5 +1,7 @@
 package model;
 
+import java.awt.event.MouseEvent;
+
 import game.Controller;
 import minigames.MiniGame;
 
@@ -51,7 +53,7 @@ public class Model implements Runnable{
 			
 			if(System.currentTimeMillis() - timer > 1000){
 				timer += 1000;
-				System.out.println("FPS: " + frames);
+				//System.out.println("FPS: " + frames);
 				frames = 0;
 			}
 		}
@@ -72,6 +74,18 @@ public class Model implements Runnable{
 	
 	public void keyReleased (int key){
 		controller.getAll().forEach(o -> o.keyReleased(key));
+	}
+	
+	public void mouseDragged(MouseEvent e) {
+		controller.getAll().forEach(o -> o.mouseDragged(e));
+	}
+
+	public void mouseMoved(MouseEvent e) {
+		controller.getAll().forEach(o -> o.mouseMoved(e));
+	}
+	
+	public void mouseClicked(MouseEvent e){
+		controller.getAll().forEach(o -> o.mouseClicked(e));
 	}
 
 }

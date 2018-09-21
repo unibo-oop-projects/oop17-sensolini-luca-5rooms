@@ -1,9 +1,13 @@
 package view;
 
 import java.awt.*;
-
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.*;
+
+import minigames.MiniGameFactory;
+import minigames.MiniGameFactory.GAMES_ID;
 
 public class GUIView extends JFrame {
 
@@ -22,6 +26,7 @@ public class GUIView extends JFrame {
 		final JFrame frame = new JFrame();
 		frame.setTitle("5 Rooms");
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		MiniGameFactory factory = new MiniGameFactory();
 		
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		int height = (int) screenSize.getHeight();
@@ -45,9 +50,21 @@ public class GUIView extends JFrame {
 		
 		/*final ActionListener listener = new MyActionListener ();
 		
-		startButton.addActionListener(listener);
+		startButton.addActionListener(new ActionListener(){
+				                 				
+				                 				public void actionPerformed(ActionEvent e) { 
+				                 					factory.StartGame(GAMES_ID.valueOf(SPACE_INVADERS), 10);
+				                 				}
 		scoreButton.addActionListener(listener);
 		quitButton.addActionListener(listener);*/
+		
+		
+		startButton.addActionListener(new ActionListener(){
+				
+				public void actionPerformed(ActionEvent e) { 
+					factory.StartGame(GAMES_ID.Cube_Invaders, 10);
+				}
+		});
 		
 		startButton.setBackground(Color.RED);
 		scoreButton.setBackground(Color.RED);

@@ -2,15 +2,20 @@ package game;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.Rectangle;
+import java.awt.event.MouseEvent;
 
 public class Player extends GameObject {
 	
 	public static final int PWIDTH = 32;
 	public static final int PHEIGHT = 32;
+	public static final int MAX_HEALTH = 100;
+	
+	private int health;
 
 	public Player(int x, int y, ID id) {
 		super(x, y, id);
-		// TODO Auto-generated constructor stub
+		health = MAX_HEALTH;
 	}
 
 	@Override
@@ -21,6 +26,18 @@ public class Player extends GameObject {
 		if(velX < 0) velX++;
 		if(velY > 0) velY--;
 		if(velY < 0) velY++;
+		collision();
+	}
+
+	private void collision() {
+		for (int i = (int) Controller.getInstance().
+								getCollisionable().
+								stream().
+								filter(o -> getBounds().intersects(o.getBounds())).
+								count()
+								;i > 0 ; i--){
+			healthDecrease();
+		}
 	}
 
 	@Override
@@ -50,6 +67,37 @@ public class Player extends GameObject {
 	}
 
 	public void keyReleased(int k) {
-		
+	}
+
+	@Override
+	public void mouseDragged(MouseEvent e) {	
+	}
+
+	@Override
+	public void mouseMoved(MouseEvent e) {
+	}
+	
+	@Override
+	public int getX(){
+		return this.x + PWIDTH/2;
+	}
+	
+	@Override
+	public int getY(){
+		return this.y + PHEIGHT/2;
+	}
+
+	@Override
+	public void mouseClicked(MouseEvent e) {
+	}
+
+	@Override
+	public Rectangle getBounds() {
+		return new Rectangle(x,y, PWIDTH, PHEIGHT);
+	}
+	
+	public void healthDecrease() {
+		health--;
+		System.out.println(health);
 	}
 }
