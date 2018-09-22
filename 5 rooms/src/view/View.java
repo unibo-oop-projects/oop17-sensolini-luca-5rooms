@@ -3,12 +3,12 @@ package view;
 import java.awt.Canvas;
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.event.MouseListener;
 import java.awt.image.BufferStrategy;
 
 import javax.swing.JFrame;
 
 import game.Controller;
-import game.HUD;
 import game.Window;
 import game.KeyInput;
 
@@ -19,18 +19,19 @@ public class View extends Canvas implements Runnable, ViewInterface {
 	private static final int MILLISECONDSPERDRAW = 40;
 	
 	private final Controller controller;
+	private final KeyInput input;
 	
 	private Thread thread;
 	private boolean running = false;
-	private HUD hud;
-	
 
 	public View (Controller controller){
 		this.controller = controller;
 		JFrame frame = new JFrame();
 		frame.add(new Window(WIDTH, HEIGHT, "5 Rooms", this));
-		hud = new HUD();
-		this.addKeyListener(new KeyInput(controller));
+		input = new KeyInput(controller);
+		this.addKeyListener(input);
+		this.addMouseMotionListener(input);
+		this.addMouseListener(input);
 	}
 
 	public synchronized void start(){
@@ -75,8 +76,7 @@ public class View extends Canvas implements Runnable, ViewInterface {
 		g.setColor(Color.black);
 		g.fillRect(0, 0, WIDTH, HEIGHT);
 		
-		controller.getAll().forEach(o -> o.render(g)); //non � questo a fare bottle neck
-		hud.render(g);
+		controller.getAll().forEach(o -> o.render(g));
 		
 		g.dispose();
 		bs.show();

@@ -1,5 +1,6 @@
 package game;
 
+import java.awt.event.MouseEvent;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -51,12 +52,28 @@ public class Controller {
 		return object;
 	}
 	
+	public List<GameObject> getCollisionable(){
+		return object.stream().filter(o -> o.getId() == ID.Player || o.getId() == ID.Enemy || o.getId() == ID.Bullet).collect(Collectors.toList());
+	}
+	
 	public void keyPressed(int key){
 		model.keyPressed(key);
 	}
 	
 	public void keyReleased(int key){
 		model.keyReleased(key);
+	}
+	
+	public void mouseDragged(MouseEvent e) {
+		model.mouseDragged(e);
+	}
+
+	public void mouseMoved(MouseEvent e) {
+		model.mouseMoved(e);
+	}
+	
+	public void mouseClicked(MouseEvent e){
+		model.mouseClicked(e);
 	}
 	
 	public View getView(){

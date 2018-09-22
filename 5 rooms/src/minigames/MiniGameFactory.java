@@ -5,6 +5,8 @@ import java.util.Random;
 
 import game.AngryBall;
 import game.Controller;
+import game.GunDirection;
+import game.GunRotation;
 import game.ID;
 import game.Player;
 
@@ -29,6 +31,7 @@ public class MiniGameFactory {
 	public MiniGameImpl CubeInvaders(int difficulty){
 		MiniGameImpl game = new MiniGameImpl();
 		game.addObject(new Player(PWIDTH/2-32, PHEIGHT/2-32, ID.Player));
+		game.addObject(new GunDirection(PWIDTH/2-32, PHEIGHT/2-32, ID.Gun));
 		Random rand = new Random();
 		int  n = rand.nextInt(1000) + 1;
 		for(int i = difficulty; i > 0; i--)

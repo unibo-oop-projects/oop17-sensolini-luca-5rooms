@@ -2,8 +2,13 @@ package game;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.awt.Rectangle;
+import java.awt.event.MouseEvent;
 
 public class AngryBall extends GameObject {
+	
+	public static final int ENEMY_WIDTH = 24;
+	public static final int ENEMY_HEIGHT = 24;
 	
 	private static final int XSPEED = 1;
 	private static final int YSPEED = 1;
@@ -35,8 +40,8 @@ public class AngryBall extends GameObject {
 
 	@Override
 	public void render(Graphics g) {
-		g.setColor(Color.white);
-		g.fillRect(x, y, 32, 32);
+		g.setColor(Color.red);
+		g.fillRect(x, y, ENEMY_WIDTH, ENEMY_HEIGHT);
 
 	}
 
@@ -56,6 +61,25 @@ public class AngryBall extends GameObject {
 		
 		if(player.y > this.y) velY += YSPEED;
 		else if (player.y < this.y) velY -= YSPEED;
+	}
+
+	@Override
+	public void mouseDragged(MouseEvent e) {
+	}
+
+	@Override
+	public void mouseMoved(MouseEvent e) {	
+	}
+
+	@Override
+	public void mouseClicked(MouseEvent e) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public Rectangle getBounds() {
+		return new Rectangle(x, y, ENEMY_WIDTH, ENEMY_HEIGHT);
 	}
 	
 
