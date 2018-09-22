@@ -92,6 +92,7 @@ public class SimonSays extends GameObject {
 					}
 				}
 			}, time);
+			time = time + 500;
 			
 			new java.util.Timer().schedule(new TimerTask() {
 				
@@ -115,7 +116,7 @@ public class SimonSays extends GameObject {
 					}
 				}
 			}, time);
-			
+			time = time + 250;			
 		}
 	}
 	

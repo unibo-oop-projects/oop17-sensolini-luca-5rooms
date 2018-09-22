@@ -22,8 +22,7 @@ public class MiniGameFactory {
 		if(id == GAMES_ID.Cube_Invaders) {
 			MiniGameImpl game = CreateGame(GAMES_ID.Cube_Invaders, 10);
 			game.StartGame();
-		} 
-			
+		}
 	}		
 
 	//SE VOLETE CREARE UN NUOVO GIOCO DOVETE CREARE UN METODO NUOVO COME QUESTO QUI SOTTO
