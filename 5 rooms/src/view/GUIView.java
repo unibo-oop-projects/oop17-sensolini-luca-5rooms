@@ -66,6 +66,13 @@ public class GUIView extends JFrame {
 				}
 		});
 		
+		scoreButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent e) { 
+				factory.StartGame(GAMES_ID.Simon_says, 3);
+			}
+	});
+		
 		startButton.setBackground(Color.RED);
 		scoreButton.setBackground(Color.RED);
 		quitButton.setBackground(Color.RED);

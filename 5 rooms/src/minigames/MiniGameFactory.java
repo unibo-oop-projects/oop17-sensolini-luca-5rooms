@@ -22,7 +22,11 @@ public class MiniGameFactory {
 	
 	public void StartGame(GAMES_ID id, int difficulty){
 		if(id == GAMES_ID.Cube_Invaders) {
-			MiniGameImpl game = CreateGame(GAMES_ID.Cube_Invaders, 10);
+			MiniGameImpl game = CreateGame(GAMES_ID.Cube_Invaders, difficulty);
+			game.StartGame();
+		}
+		if(id == GAMES_ID.Simon_says) {
+			MiniGameImpl game = CreateGame(GAMES_ID.Simon_says, difficulty);
 			game.StartGame();
 		}
 	}		
@@ -39,11 +43,19 @@ public class MiniGameFactory {
 		return game;
 	}
 	
+	public MiniGameImpl SimonSays(int difficulty){
+		MiniGameImpl game = new MiniGameImpl();
+		game.addObject(new game.SimonSays(0, 0, ID.GUI, difficulty));
+		return game;
+	}
+	
 	//UNA VOLTA CREATO UN NUOVO METODO DI GIOCO DOVETE AGGIUNGERE UNA CHIAMATA AD ESSO QUI SOTTO (switch == id)
 	public MiniGameImpl CreateGame(GAMES_ID id, int difficulty){
 		switch(id.ordinal()){
 		case 0:
 			return CubeInvaders(difficulty);
+		case 1:
+			return SimonSays(difficulty);
 		default:
 			return CubeInvaders(difficulty);
 		}

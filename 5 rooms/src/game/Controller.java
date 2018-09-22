@@ -83,4 +83,12 @@ public class Controller {
 	public Model getModel(){
 		return model;
 	}
+	
+	public void FailState() {
+		System.exit(1);
+	}
+	
+	public void SuccessState() {
+		System.out.println("HAI VINTO!");
+	}
 }
