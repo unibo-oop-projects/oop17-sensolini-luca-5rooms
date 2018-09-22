@@ -5,6 +5,7 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferStrategy;
+import java.awt.image.ImageObserver;
 
 import javax.swing.JFrame;
 
@@ -12,7 +13,7 @@ import game.Controller;
 import game.Window;
 import game.KeyInput;
 
-public class View extends Canvas implements Runnable, ViewInterface {
+public class View extends Canvas implements Runnable, ViewInterface{
 
 	private static final long serialVersionUID = 6688505729253666938L;
 	private static final int WIDTH = 640, HEIGHT = WIDTH / 12 * 9;
@@ -81,5 +82,16 @@ public class View extends Canvas implements Runnable, ViewInterface {
 		g.dispose();
 		bs.show();
 	}
+	
+	public void hide(){
+		this.setVisible(false);
+	}
+	
+	public void show(){
+		this.setVisible(true);
+	}
 
+	public Canvas getMainCanvas(){
+		return this;
+	}
 }

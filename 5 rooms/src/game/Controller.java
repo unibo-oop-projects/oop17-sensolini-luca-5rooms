@@ -1,10 +1,14 @@
 package game;
 
+import java.awt.Canvas;
 import java.awt.event.MouseEvent;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
 
+import minigames.MiniGame;
 import model.Model;
 import view.View;
 
@@ -19,6 +23,8 @@ public class Controller {
 	private final Model model;
 	
 	private LinkedList<GameObject> object = new LinkedList<GameObject>();
+	private LinkedList<MiniGame> games = new LinkedList<MiniGame>();
+	private Iterator<MiniGame> iterator = games.iterator();
 	
 	private Controller(){
         if (INSTANCE != null){
@@ -84,11 +90,29 @@ public class Controller {
 		return model;
 	}
 	
+	public void addGame(MiniGame game){
+		games.add(game);
+	}
+	
+	public void addFromList (List<MiniGame> list){
+		list.forEach(g -> addGame(g));
+	}
+	
+	public void playNext()throws NoSuchElementException{
+		iterator.next().StartGame();
+		view.start();
+	}
+	
 	public void FailState() {
 		System.exit(1);
 	}
 	
 	public void SuccessState() {
+		object.clear();
+		view.stop();
 		System.out.println("HAI VINTO!");
 	}
+	
+	
+	
 }

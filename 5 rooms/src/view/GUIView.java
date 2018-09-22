@@ -3,15 +3,18 @@ package view;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.image.BufferStrategy;
 
 import javax.swing.*;
 
+import game.Controller;
 import minigames.MiniGameFactory;
 import minigames.MiniGameFactory.GAMES_ID;
 
 public class GUIView extends JFrame {
 
 	private static final long serialVersionUID = 1L;
+	private static final String BGPATH = "img\5 rooms base.png";
 	
 	private int spacing = 100;
 	private final JButton startButton = new MyButton ("Start");
@@ -20,12 +23,23 @@ public class GUIView extends JFrame {
 	
 	public GUIView(){
 		this.go();
+		/*bg = new ImageIcon(this.getClass().getResource("img\5 rooms base.png")).getImage();
+		BufferStrategy bs = this.getBufferStrategy();
+		if(bs == null){
+			this.createBufferStrategy(3);
+			return;
+		}
+		
+		Graphics g = bs.getDrawGraphics();
+		Graphics2D g2d = (Graphics2D) g;
+	    g2d.drawImage(bg, 10, 10, null); */
 	}
 	
 	public void go() {
 		final JFrame frame = new JFrame();
 		frame.setTitle("5 Rooms");
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		
 		MiniGameFactory factory = new MiniGameFactory();
 		
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -59,17 +73,24 @@ public class GUIView extends JFrame {
 		quitButton.addActionListener(listener);*/
 		
 		
-		startButton.addActionListener(new ActionListener(){
+		/*startButton.addActionListener(new ActionListener(){
 				
 				public void actionPerformed(ActionEvent e) { 
 					factory.StartGame(GAMES_ID.Cube_Invaders, 10);
 				}
+		});*/
+		
+		startButton.addActionListener(new ActionListener(){
+			
+			public void actionPerformed(ActionEvent e) { 
+				Controller.getInstance().playNext();
+			}
 		});
 		
 		scoreButton.addActionListener(new ActionListener(){
 			
 			public void actionPerformed(ActionEvent e) { 
-				factory.StartGame(GAMES_ID.Simon_says, 3);
+				
 			}
 	});
 		
@@ -89,7 +110,13 @@ public class GUIView extends JFrame {
 		JPanel subPanel = new JPanel(new GridBagLayout());
 		subPanel.add(menuPanel, new GridBagConstraints());
 		frame.getContentPane().add(subPanel, BorderLayout.CENTER);
-		
+		subPanel.setOpaque(false);
+
+	    JLabel background = new JLabel();
+	    background.setIcon(new ImageIcon(BGPATH));
+	    background.setLayout(new FlowLayout());
+	    add(background);
+
 		frame.setVisible(true);
 		 
 	}

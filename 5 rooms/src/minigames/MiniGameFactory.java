@@ -1,14 +1,17 @@
 package minigames;
 
+import java.util.EnumSet;
+import java.util.HashMap;
 import java.util.LinkedList;
+import java.util.Map;
 import java.util.Random;
 
 import game.AngryBall;
-import game.Controller;
 import game.GunDirection;
 import game.GunRotation;
 import game.ID;
 import game.Player;
+import game.Timer;
 
 public class MiniGameFactory {
 
@@ -16,8 +19,29 @@ public class MiniGameFactory {
 	
 	public enum GAMES_ID{
 		
-		Cube_Invaders(),
-		Simon_says();
+		Cube_Invaders(0),
+		Cube_Destroyer(1),
+		//Simon_says(2),
+		;
+	     private static final Map<Integer,GAMES_ID> lookup 
+         = new HashMap<Integer,GAMES_ID>();
+
+	    static {
+	         for(GAMES_ID w : EnumSet.allOf(GAMES_ID.class))
+	              lookup.put(w.getCode(), w);
+	    }
+	
+	    private int code;
+	
+	    private GAMES_ID(int code) {
+	         this.code = code;
+	    }
+	
+	    public int getCode() { return code; }
+	
+	    public static GAMES_ID get(int code) { 
+	         return lookup.get(code); 
+	    }
 	}
 	
 	public void StartGame(GAMES_ID id, int difficulty){
@@ -25,8 +49,8 @@ public class MiniGameFactory {
 			MiniGameImpl game = CreateGame(GAMES_ID.Cube_Invaders, difficulty);
 			game.StartGame();
 		}
-		if(id == GAMES_ID.Simon_says) {
-			MiniGameImpl game = CreateGame(GAMES_ID.Simon_says, difficulty);
+		if(id == GAMES_ID.Cube_Destroyer) {
+			MiniGameImpl game = CreateGame(GAMES_ID.Cube_Destroyer, difficulty);
 			game.StartGame();
 		}
 	}		
@@ -35,7 +59,19 @@ public class MiniGameFactory {
 	public MiniGameImpl CubeInvaders(int difficulty){
 		MiniGameImpl game = new MiniGameImpl();
 		game.addObject(new Player(PWIDTH/2-32, PHEIGHT/2-32, ID.Player));
+		game.addObject(new Timer(PWIDTH/15, PHEIGHT/15, ID.GUI, false));
+		Random rand = new Random();
+		int  n = rand.nextInt(1000) + 1;
+		for(int i = difficulty; i > 0; i--)
+			game.addObject(new AngryBall(rand.nextInt(800), rand.nextInt(700), ID.Enemy));
+		return game;
+	}
+	
+	public MiniGameImpl CubeDestroyer(int difficulty){
+		MiniGameImpl game = new MiniGameImpl();
+		game.addObject(new Player(PWIDTH/2-32, PHEIGHT/2-32, ID.Player));
 		game.addObject(new GunDirection(PWIDTH/2-32, PHEIGHT/2-32, ID.Gun));
+		game.addObject(new Timer(PWIDTH/15, PHEIGHT/15, ID.GUI, false));
 		Random rand = new Random();
 		int  n = rand.nextInt(1000) + 1;
 		for(int i = difficulty; i > 0; i--)
@@ -55,6 +91,8 @@ public class MiniGameFactory {
 		case 0:
 			return CubeInvaders(difficulty);
 		case 1:
+			return CubeDestroyer(difficulty);
+		case 2:
 			return SimonSays(difficulty);
 		default:
 			return CubeInvaders(difficulty);
@@ -69,4 +107,25 @@ public class MiniGameFactory {
 		return names;
 	}
 	
+	public LinkedList<MiniGame> increasingRecipe(boolean repeat) {
+
+		LinkedList<GAMES_ID> added = new LinkedList<GAMES_ID>();
+		LinkedList<MiniGame> games = new LinkedList<MiniGame>();
+		int difficulty = 1;
+		
+		int max = GAMES_ID.values().length < 5? GAMES_ID.values().length : 5;
+		for (int i = max; i > 0; i--){
+			Random rand = new Random();
+			int  n = rand.nextInt(GAMES_ID.values().length);
+			
+			if(!repeat){
+				while (added.contains(GAMES_ID.get(n))){
+					n = rand.nextInt(GAMES_ID.values().length);
+				}
+			}//end of if
+			games.add(CreateGame(GAMES_ID.get(n), difficulty++));
+			added.add(GAMES_ID.get(n));
+		}//end of for
+		return games;
+	}
 }

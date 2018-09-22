@@ -1,14 +1,13 @@
 package minigames;
 
-import game.Controller;
+import java.util.LinkedList;
+
+import game.GameObject;
 
 public interface MiniGame {
 	
-	
 	public int StartGame();
 	
-	public String getName();
-	
-	public int getGameID();
+	public LinkedList<GameObject> getObjects();
 
 }
