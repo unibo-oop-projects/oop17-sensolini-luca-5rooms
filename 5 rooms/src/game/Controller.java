@@ -19,8 +19,6 @@ public class Controller {
 	//singleton instance
 	private static Controller INSTANCE = null;
 	
-	private final Object lock = new Object();
-	
 	private View view;
 	private Model model;
 	
@@ -44,11 +42,11 @@ public class Controller {
         return INSTANCE;
     }
 	
-	public void addObject(GameObject object){
+	public synchronized void addObject(GameObject object){
 		this.object.add(object);
 	}
 	
-	public void removeObject(GameObject object){
+	public synchronized void removeObject(GameObject object){
 		this.object.remove(object);
 	}
 	
@@ -57,7 +55,7 @@ public class Controller {
 	}
 	
 	public List<GameObject> getAll(){
-		return object;
+		return new LinkedList<GameObject>(object.stream().collect(Collectors.toList()));
 	}
 	
 	public List<GameObject> getCollisionable(){
@@ -100,7 +98,7 @@ public class Controller {
 		list.forEach(g -> addGame(g));
 	}
 	
-	public synchronized void playNext()throws NoSuchElementException{
+	public void playNext()throws NoSuchElementException{
 		System.out.println("Games left : " + games.size());
 		view.stop();
 		model.stop();
@@ -114,6 +112,7 @@ public class Controller {
 	
 	public void FailState() {
 		//System.exit(1);
+		object.forEach(o -> System.out.println(o));
 		object.clear();
 		System.out.println("GAME OVER");
 	}

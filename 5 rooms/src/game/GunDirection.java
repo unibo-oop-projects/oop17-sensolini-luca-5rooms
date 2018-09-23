@@ -12,6 +12,9 @@ public class GunDirection extends GameObject {
 	public static final int RADIUS = 45;
 	public static final int RADIALV = 3;
 	
+	public static final int COOLDOWN = 10;
+	
+	private int timer = 0;
 	private double radians;
 	private Point mouse;
 	private GameObject player;
@@ -38,6 +41,8 @@ public class GunDirection extends GameObject {
 		this.x = (player.x + 1 + (Player.PWIDTH /2)) + (int)(RADIUS * Math.cos(radians));
 		this.y = (player.y + 1 + (Player.PHEIGHT /2)) + (int)(RADIUS * Math.sin(radians));
 		
+		if(timer > 0) timer--;
+		System.out.println(timer);
 	}
 
 	@Override
@@ -94,13 +99,17 @@ public class GunDirection extends GameObject {
 
 	@Override
 	public void mouseClicked(MouseEvent e) {
-		// TODO Auto-generated method stub
+		System.out.println("clicka");
+		if(timer <= 0){
+			System.out.println("spawn");
+			Controller.getInstance().addObject(new PlayerBullet(x, y, ID.Bullet, Math.cos(radians), Math.sin(radians)));
+			timer = COOLDOWN;
+		}
 		
 	}
 
 	@Override
 	public Rectangle getBounds() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 

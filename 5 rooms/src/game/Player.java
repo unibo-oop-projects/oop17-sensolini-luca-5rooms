@@ -47,6 +47,7 @@ public class Player extends GameObject {
 								getCollisionable().
 								stream().
 								filter(o -> o.id != ID.Player).
+								filter(o -> o.id != ID.Bullet).
 								filter(o -> getBounds().intersects(o.getBounds())).
 								count()
 								;i > 0 ; i--){

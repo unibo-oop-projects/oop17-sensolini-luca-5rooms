@@ -8,7 +8,7 @@ public abstract class GameObject {
 
 	protected int x, y;
 	protected ID id;
-	protected int velX, velY;
+	protected double velX, velY;
 	
 	public GameObject(int x, int y, ID id){
 		this.x = x;
@@ -60,7 +60,7 @@ public abstract class GameObject {
 		this.velX = velX;
 	}
 	
-	public int getVelX(){
+	public double getVelX(){
 		return velX;
 	}
 	
@@ -68,7 +68,7 @@ public abstract class GameObject {
 		this.velY = velY;
 	}
 	
-	public int getVelY(){
+	public double getVelY(){
 		return velY;
 	}
 }

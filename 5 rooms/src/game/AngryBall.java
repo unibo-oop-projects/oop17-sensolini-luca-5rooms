@@ -82,6 +82,10 @@ public class AngryBall extends GameObject {
 		return new Rectangle(x, y, ENEMY_WIDTH, ENEMY_HEIGHT);
 	}
 	
+	public void explode(){
+		//fai cosa esplosiva
+		Controller.getInstance().removeObject(this);
+	}
 
 
 }
