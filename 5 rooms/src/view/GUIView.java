@@ -142,6 +142,15 @@ public class GUIView extends JFrame {
 		}
 
 	}
+	
+	public void show(){
+		this.setVisible(true);
+	}
+	
+	public void hide(){
+		//this.setVisible(false);
+	}
+	
 	}
 	/*
 	private class MyActionListener implements ActionListener {

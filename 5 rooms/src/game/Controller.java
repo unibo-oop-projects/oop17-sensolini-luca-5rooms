@@ -19,8 +19,10 @@ public class Controller {
 	//singleton instance
 	private static Controller INSTANCE = null;
 	
-	private final View view;
-	private final Model model;
+	private final Object lock = new Object();
+	
+	private View view;
+	private Model model;
 	
 	private LinkedList<GameObject> object = new LinkedList<GameObject>();
 	private LinkedList<MiniGame> games = new LinkedList<MiniGame>();
@@ -51,7 +53,7 @@ public class Controller {
 	}
 	
 	public List<GameObject> getObject(ID id) {
-		return object.stream().filter(o -> o.id == id).collect(Collectors.toList());
+		return new LinkedList<GameObject>(object.stream().filter(o -> o.id == id).collect(Collectors.toList()));
 	}
 	
 	public List<GameObject> getAll(){
@@ -98,19 +100,28 @@ public class Controller {
 		list.forEach(g -> addGame(g));
 	}
 	
-	public void playNext()throws NoSuchElementException{
-		iterator.next().StartGame();
+	public synchronized void playNext()throws NoSuchElementException{
+		System.out.println("Games left : " + games.size());
+		view.stop();
+		model.stop();
+		if(!games.isEmpty()){
+			MiniGame next = games.removeFirst();
+			next.StartGame();
+		}
 		view.start();
+		model.start();
 	}
 	
 	public void FailState() {
-		System.exit(1);
+		//System.exit(1);
+		object.clear();
+		System.out.println("GAME OVER");
 	}
 	
 	public void SuccessState() {
 		object.clear();
-		view.stop();
 		System.out.println("HAI VINTO!");
+		playNext();
 	}
 	
 	

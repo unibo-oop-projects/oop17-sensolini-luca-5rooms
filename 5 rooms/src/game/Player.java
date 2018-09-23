@@ -5,6 +5,8 @@ import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.event.MouseEvent;
 
+import view.View;
+
 public class Player extends GameObject {
 	
 	public static final int PWIDTH = 32;
@@ -26,6 +28,17 @@ public class Player extends GameObject {
 		if(velX < 0) velX++;
 		if(velY > 0) velY--;
 		if(velY < 0) velY++;
+		if(y <= 0 || y > View.HEIGHT - PHEIGHT){
+			y = y <= 0? 0 : View.HEIGHT - PHEIGHT; 
+			velY *= -1;
+		}
+		if(x <= 0 || x > View.WIDTH - PWIDTH){
+			x = x <= 0? 0 : View.WIDTH - PWIDTH;
+			velX *= -1;
+		}
+		
+		if(health <= 0) Controller.getInstance().FailState();
+		
 		collision();
 	}
 
@@ -33,6 +46,7 @@ public class Player extends GameObject {
 		for (int i = (int) Controller.getInstance().
 								getCollisionable().
 								stream().
+								filter(o -> o.id != ID.Player).
 								filter(o -> getBounds().intersects(o.getBounds())).
 								count()
 								;i > 0 ; i--){

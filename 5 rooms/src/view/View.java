@@ -15,12 +15,13 @@ import game.KeyInput;
 
 public class View extends Canvas implements Runnable, ViewInterface{
 
+	public static final int WIDTH = 640, HEIGHT = WIDTH / 12 * 9;
 	private static final long serialVersionUID = 6688505729253666938L;
-	private static final int WIDTH = 640, HEIGHT = WIDTH / 12 * 9;
 	private static final int MILLISECONDSPERDRAW = 40;
 	
 	private final Controller controller;
 	private final KeyInput input;
+	private final GUIView gui;
 	
 	private Thread thread;
 	private boolean running = false;
@@ -29,6 +30,7 @@ public class View extends Canvas implements Runnable, ViewInterface{
 		this.controller = controller;
 		JFrame frame = new JFrame();
 		frame.add(new Window(WIDTH, HEIGHT, "5 Rooms", this));
+		gui = new GUIView();
 		input = new KeyInput(controller);
 		this.addKeyListener(input);
 		this.addMouseMotionListener(input);
@@ -39,11 +41,12 @@ public class View extends Canvas implements Runnable, ViewInterface{
 		thread = new Thread(this);
 		thread.start();
 		running = true;
+		this.requestFocus();
 	}
 
 	public synchronized void stop(){
 		try{
-			thread.join();
+			//thread.join();
 			running = false;
 		}catch(Exception e){
 			e.printStackTrace();
@@ -52,7 +55,7 @@ public class View extends Canvas implements Runnable, ViewInterface{
 	}
 	
 	public synchronized void run(){
-		this.requestFocus();
+		
 		
 		while(running){
 			render();
@@ -93,5 +96,9 @@ public class View extends Canvas implements Runnable, ViewInterface{
 
 	public Canvas getMainCanvas(){
 		return this;
+	}
+	
+	public GUIView GetMenu(){
+		return gui;
 	}
 }

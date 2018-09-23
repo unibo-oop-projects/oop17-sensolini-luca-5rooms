@@ -25,7 +25,7 @@ public class Model implements Runnable{
 
 	public synchronized void stop(){
 		try{
-			thread.join();
+			//thread.join();
 			running = false;
 		}catch(Exception e){
 			e.printStackTrace();

@@ -2,6 +2,7 @@ package game;
 
 import minigames.MiniGame;
 import minigames.MiniGameFactory;
+import minigames.MiniGameFactory.GAMES_ID;
 import view.GUIView;
 
 public class Game {
@@ -11,10 +12,11 @@ public class Game {
 
 	public Game (){
 		//menu = new Menu(handler);
-		GUIView gui = new GUIView();
+		
 		controller = Controller.getInstance();
 		MiniGameFactory factory = new MiniGameFactory();
 		controller.addFromList(factory.increasingRecipe(true));
+		//factory.StartGame(GAMES_ID.Cube_Invaders, 4);
 	}
 
 

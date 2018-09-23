@@ -62,7 +62,7 @@ public class MiniGameFactory {
 		game.addObject(new Timer(PWIDTH/15, PHEIGHT/15, ID.GUI, false));
 		Random rand = new Random();
 		int  n = rand.nextInt(1000) + 1;
-		for(int i = difficulty; i > 0; i--)
+		for(int i = difficulty*2; i > 0; i--)
 			game.addObject(new AngryBall(rand.nextInt(800), rand.nextInt(700), ID.Enemy));
 		return game;
 	}
@@ -74,7 +74,7 @@ public class MiniGameFactory {
 		game.addObject(new Timer(PWIDTH/15, PHEIGHT/15, ID.GUI, false));
 		Random rand = new Random();
 		int  n = rand.nextInt(1000) + 1;
-		for(int i = difficulty; i > 0; i--)
+		for(int i = difficulty*4; i > 0; i--)
 			game.addObject(new AngryBall(rand.nextInt(800), rand.nextInt(700), ID.Enemy));
 		return game;
 	}
@@ -113,7 +113,8 @@ public class MiniGameFactory {
 		LinkedList<MiniGame> games = new LinkedList<MiniGame>();
 		int difficulty = 1;
 		
-		int max = GAMES_ID.values().length < 5? GAMES_ID.values().length : 5;
+		int max = (GAMES_ID.values().length < 5) && !repeat? GAMES_ID.values().length : 5;
+
 		for (int i = max; i > 0; i--){
 			Random rand = new Random();
 			int  n = rand.nextInt(GAMES_ID.values().length);
