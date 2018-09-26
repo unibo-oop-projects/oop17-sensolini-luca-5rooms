@@ -5,7 +5,7 @@ import java.awt.event.MouseEvent;
 import game.Controller;
 import minigames.MiniGame;
 
-public class Model implements Runnable{
+public class Model implements Runnable, ModelInterface{
 	
 	private final Controller controller;
 	
@@ -60,7 +60,7 @@ public class Model implements Runnable{
 		stop();
 	}
 	
-	private void tick(){
+	public void tick(){
 		controller.getAll().forEach(o -> o.tick());
 	}
 	

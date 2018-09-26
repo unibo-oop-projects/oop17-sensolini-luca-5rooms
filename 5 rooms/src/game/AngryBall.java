@@ -10,8 +10,8 @@ public class AngryBall extends GameObject {
 	public static final int ENEMY_WIDTH = 24;
 	public static final int ENEMY_HEIGHT = 24;
 	
-	private static final int XSPEED = 1;
-	private static final int YSPEED = 1;
+	private static final double XSPEED = 1.5;
+	private static final double YSPEED = 1.5;
 	
 	private GameObject player;
 
@@ -30,10 +30,10 @@ public class AngryBall extends GameObject {
 		homeIn();
 		x += velX;
 		y += velY;
-		if(velX > 0) velX--;
-		if(velX < 0) velX++;
-		if(velY > 0) velY--;
-		if(velY < 0) velY++;
+		//if(velX > 0) velX--;
+		//if(velX < 0) velX++;
+		//if(velY > 0) velY--;
+		//if(velY < 0) velY++;
 		
 		
 	}
@@ -42,13 +42,10 @@ public class AngryBall extends GameObject {
 	public void render(Graphics g) {
 		g.setColor(Color.red);
 		g.fillRect(x, y, ENEMY_WIDTH, ENEMY_HEIGHT);
-
 	}
 
 	@Override
 	public void keyPressed(int k) {
-		// TODO Auto-generated method stub
-		
 	}
 	
 	public void keyReleased(int k) {
@@ -56,11 +53,11 @@ public class AngryBall extends GameObject {
 	}
 	
 	private void homeIn() {
-		if(player.x > this.x) velX += XSPEED;
-		else if (player.x < this.x) velX -= XSPEED;
+		if(player.x > this.x) velX = XSPEED;
+		else if (player.x < this.x) velX = XSPEED * -1;
 		
-		if(player.y > this.y) velY += YSPEED;
-		else if (player.y < this.y) velY -= YSPEED;
+		if(player.y > this.y) velY = YSPEED;
+		else if (player.y < this.y) velY = YSPEED * -1;
 	}
 
 	@Override
@@ -73,18 +70,11 @@ public class AngryBall extends GameObject {
 
 	@Override
 	public void mouseClicked(MouseEvent e) {
-		// TODO Auto-generated method stub
-		
 	}
 
 	@Override
 	public Rectangle getBounds() {
 		return new Rectangle(x, y, ENEMY_WIDTH, ENEMY_HEIGHT);
-	}
-	
-	public void explode(){
-		//fai cosa esplosiva
-		Controller.getInstance().removeObject(this);
 	}
 
 

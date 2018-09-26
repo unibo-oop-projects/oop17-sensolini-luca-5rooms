@@ -20,15 +20,25 @@ public abstract class GameObject {
 	
 	public abstract void render(Graphics g);
 	
-	public abstract void keyPressed(int k);
+	public void keyPressed(int k){
+		
+	}
 	
-	public abstract void keyReleased(int k);
+	public void keyReleased(int k){
+		
+	}
 	
-	public abstract void mouseDragged(MouseEvent e);
+	public void mouseDragged(MouseEvent e){
+		
+	}
 
-	public abstract void mouseMoved(MouseEvent e);
+	public void mouseMoved(MouseEvent e){
+		
+	}
 	
-	public abstract void mouseClicked(MouseEvent e);
+	public void mouseClicked(MouseEvent e){
+		
+	}
 	
 	public abstract Rectangle getBounds();
 	
@@ -70,5 +80,9 @@ public abstract class GameObject {
 	
 	public double getVelY(){
 		return velY;
+	}
+	
+	public void die(){
+		Controller.getInstance().removeObject(this);
 	}
 }

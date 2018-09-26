@@ -27,7 +27,6 @@ public class KeyInput extends KeyAdapter implements MouseMotionListener, MouseLi
 	@Override
 	public void mouseDragged(MouseEvent e) {
 		controller.mouseDragged(e);
-		
 	}
 
 	@Override
@@ -50,6 +49,7 @@ public class KeyInput extends KeyAdapter implements MouseMotionListener, MouseLi
 
 	@Override
 	public void mousePressed(MouseEvent e) {
+		controller.mouseClicked(e);
 	}
 
 	@Override

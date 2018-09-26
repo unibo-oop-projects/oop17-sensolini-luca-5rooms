@@ -2,12 +2,9 @@ package game;
 
 import java.awt.Color;
 import java.awt.Graphics;
-import java.awt.List;
 import java.awt.Rectangle;
 import java.awt.event.MouseEvent;
-import java.util.ArrayList;
-import java.util.LinkedList;
-import java.util.stream.Collectors;
+
 
 public class PlayerBullet extends GameObject {
 	
@@ -25,6 +22,7 @@ public class PlayerBullet extends GameObject {
 		x += velX;
 		y += velY;
 		collision();
+		Controller.getInstance().addObject(new Trail(x, y, 16, 16, Color.ORANGE, 0.1f));
 	}
 	
 	private void collision() {
@@ -41,9 +39,8 @@ public class PlayerBullet extends GameObject {
 			Controller.getInstance().
 			getCollisionable().
 			stream().
-			filter(o -> o.id != ID.Player).
-			filter(o -> o.id != ID.Bullet).
-			filter(o -> getBounds().intersects(o.getBounds())).forEach(o -> Controller.getInstance().removeObject(o));
+			filter(o -> o.id == ID.Enemy).
+			filter(o -> getBounds().intersects(o.getBounds())).forEach(o -> o.die());
 			Controller.getInstance().removeObject(this);
 		}
 		
@@ -82,7 +79,6 @@ public class PlayerBullet extends GameObject {
 	@Override
 	public void mouseClicked(MouseEvent e) {
 		// TODO Auto-generated method stub
-
 	}
 
 	@Override

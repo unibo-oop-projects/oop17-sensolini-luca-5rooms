@@ -4,7 +4,11 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.image.BufferStrategy;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
 
+import javax.imageio.ImageIO;
 import javax.swing.*;
 
 import game.Controller;
@@ -14,71 +18,47 @@ import minigames.MiniGameFactory.GAMES_ID;
 public class GUIView extends JFrame {
 
 	private static final long serialVersionUID = 1L;
-	private static final String BGPATH = "img\5 rooms base.png";
-	
-	private int spacing = 100;
+	private static final String BGPATH = "img/base.png";
+
+	private final JFrame frame;
 	private final JButton startButton = new MyButton ("Start");
 	private final JButton scoreButton = new MyButton ("Score");
 	private final JButton quitButton = new MyButton ("Quit");
 	
 	public GUIView(){
+		frame = new JFrame();
 		this.go();
-		/*bg = new ImageIcon(this.getClass().getResource("img\5 rooms base.png")).getImage();
-		BufferStrategy bs = this.getBufferStrategy();
-		if(bs == null){
-			this.createBufferStrategy(3);
-			return;
-		}
-		
-		Graphics g = bs.getDrawGraphics();
-		Graphics2D g2d = (Graphics2D) g;
-	    g2d.drawImage(bg, 10, 10, null); */
 	}
 	
 	public void go() {
-		final JFrame frame = new JFrame();
+		
 		frame.setTitle("5 Rooms");
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		
-		MiniGameFactory factory = new MiniGameFactory();
 		
 		Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		int height = (int) screenSize.getHeight();
 		int width = (int) screenSize.getWidth();
 		
 		frame.setSize(height, width/2);
-		frame.setLocationRelativeTo(null);
+		frame.setLocationRelativeTo(null);	
+				
+		BufferedImage img = null;
+		try {
+		    img = ImageIO.read(new File(BGPATH));
+		} catch (IOException e) {
+		}
 		
-		
-		GridLayout layout = new GridLayout(0,1);
-		layout.setVgap(spacing);
-		layout.setHgap(spacing);
-		
-		final JPanel menuPanel = new JPanel(layout);
+		final JPanel menuPanel = new BackgroundPanel(img);
+		menuPanel.setLayout(new BoxLayout(menuPanel, BoxLayout.PAGE_AXIS));
 		frame.getContentPane().add(menuPanel);
 		
-		
+		Dimension minSize = new Dimension(5, (int) (height*0.5));
+		Dimension prefSize = new Dimension(5, (int) (height*0.5));
+		Dimension maxSize = new Dimension(Short.MAX_VALUE, (int) (height*0.5));
+		menuPanel.add(new Box.Filler(minSize, prefSize, maxSize));
 		menuPanel.add(startButton);
 		menuPanel.add(scoreButton);
 		menuPanel.add(quitButton);
-		
-		/*final ActionListener listener = new MyActionListener ();
-		
-		startButton.addActionListener(new ActionListener(){
-				                 				
-				                 				public void actionPerformed(ActionEvent e) { 
-				                 					factory.StartGame(GAMES_ID.valueOf(SPACE_INVADERS), 10);
-				                 				}
-		scoreButton.addActionListener(listener);
-		quitButton.addActionListener(listener);*/
-		
-		
-		/*startButton.addActionListener(new ActionListener(){
-				
-				public void actionPerformed(ActionEvent e) { 
-					factory.StartGame(GAMES_ID.Cube_Invaders, 10);
-				}
-		});*/
 		
 		startButton.addActionListener(new ActionListener(){
 			
@@ -89,10 +69,26 @@ public class GUIView extends JFrame {
 		
 		scoreButton.addActionListener(new ActionListener(){
 			
-			public void actionPerformed(ActionEvent e) { 
-				
+			public void actionPerformed(ActionEvent e) {
+				Controller.getInstance().FailState();
+				Controller.getInstance().SuccessState();
 			}
 	});
+		
+		quitButton.addActionListener(new ActionListener(){
+					
+					public void actionPerformed(ActionEvent e) { 
+						System.exit(0);
+					}
+			});
+		
+		startButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+		scoreButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+		quitButton.setAlignmentX(Component.CENTER_ALIGNMENT);
+		
+		startButton.setAlignmentY(Component.CENTER_ALIGNMENT);
+		scoreButton.setAlignmentY(Component.CENTER_ALIGNMENT);
+		quitButton.setAlignmentY(Component.CENTER_ALIGNMENT);
 		
 		startButton.setBackground(Color.RED);
 		scoreButton.setBackground(Color.RED);
@@ -106,16 +102,10 @@ public class GUIView extends JFrame {
 		scoreButton.setFont(new Font("Arial", Font.BOLD, 16));
 		quitButton.setFont(new Font("Arial", Font.BOLD, 16));
 		
-		
 		JPanel subPanel = new JPanel(new GridBagLayout());
-		subPanel.add(menuPanel, new GridBagConstraints());
-		frame.getContentPane().add(subPanel, BorderLayout.CENTER);
-		subPanel.setOpaque(false);
-
-	    JLabel background = new JLabel();
-	    background.setIcon(new ImageIcon(BGPATH));
-	    background.setLayout(new FlowLayout());
-	    add(background);
+		//subPanel.add(menuPanel, new GridBagConstraints());
+		frame.getContentPane().add(menuPanel, BorderLayout.CENTER);
+		subPanel.setOpaque(true);
 
 		frame.setVisible(true);
 		 
@@ -144,39 +134,12 @@ public class GUIView extends JFrame {
 	}
 	
 	public void show(){
-		this.setVisible(true);
+		frame.setVisible(true);;
 	}
 	
 	public void hide(){
-		//this.setVisible(false);
+		frame.setVisible(false);;
 	}
 	
-	}
-	/*
-	private class MyActionListener implements ActionListener {
-
-		@Override
-		public void actionPerformed(ActionEvent e) {
-			if (e.getSource()==GUIView.this.startButton) {
-				//funzione per inizializzare il gioco
-			}
-			if (e.getSource()==GUIView.this.scoreButton) {
-				//funzione per visualizzare i punteggi
-			}
-			if (e.getSource()==GUIView.this.quitButton) {
-				/*public void closeWindow (ActionEvent e1) {
-					int a = JOptionPane.showConfirmDialog(rootPane, "Vuoi uscire veramente?", "Quit", JOptionPane.YES_NO_OPTION);
-					if (a==JOptionPane.YES_OPTION) {
-						System.exit(0);
-					}
-				}
-			
-			}
-			
-		}
-		
-	*/
-	
-	
-	
+}
 

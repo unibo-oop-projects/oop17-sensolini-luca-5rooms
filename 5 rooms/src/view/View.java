@@ -2,20 +2,26 @@ package view;
 
 import java.awt.Canvas;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Graphics;
+import java.awt.Toolkit;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferStrategy;
+import java.awt.image.BufferedImage;
 import java.awt.image.ImageObserver;
+import java.io.File;
+import java.io.IOException;
 
+import javax.imageio.ImageIO;
+import javax.swing.Box;
 import javax.swing.JFrame;
 
 import game.Controller;
-import game.Window;
 import game.KeyInput;
 
 public class View extends Canvas implements Runnable, ViewInterface{
 
-	public static final int WIDTH = 640, HEIGHT = WIDTH / 12 * 9;
+	public static final int WIDTH = 820, HEIGHT = WIDTH / 12 * 9;
 	private static final long serialVersionUID = 6688505729253666938L;
 	private static final int MILLISECONDSPERDRAW = 40;
 	
@@ -23,13 +29,17 @@ public class View extends Canvas implements Runnable, ViewInterface{
 	private final KeyInput input;
 	private final GUIView gui;
 	
+	private JFrame frame;
+	private Window gameWindow;
+	
 	private Thread thread;
 	private boolean running = false;
 
 	public View (Controller controller){
 		this.controller = controller;
-		JFrame frame = new JFrame();
-		frame.add(new Window(WIDTH, HEIGHT, "5 Rooms", this));
+		frame = new JFrame();
+		gameWindow = new Window(WIDTH, HEIGHT, "5 Rooms", this);
+		frame.add(gameWindow);
 		gui = new GUIView();
 		input = new KeyInput(controller);
 		this.addKeyListener(input);
@@ -87,18 +97,45 @@ public class View extends Canvas implements Runnable, ViewInterface{
 	}
 	
 	public void hide(){
-		this.setVisible(false);
+		gameWindow.setVisible(false);
 	}
 	
 	public void show(){
-		this.setVisible(true);
+		gameWindow.setVisible(true);
 	}
 
 	public Canvas getMainCanvas(){
 		return this;
 	}
 	
-	public GUIView GetMenu(){
-		return gui;
+	public void menuHide(){
+		gui.hide();
+	}
+	
+	public void menuShow(){
+		gui.show();
+	}
+	
+	public void WinScreen(){
+		hide();
+		frame = new JFrame();
+		BufferedImage img = null;
+		try {
+		    img = ImageIO.read(new File("img/win.png"));
+		} catch (IOException e) {
+		}
+		
+		BackgroundPanel bg = new BackgroundPanel(img);
+		Dimension minSize = new Dimension(WIDTH, HEIGHT);
+		Dimension prefSize = new Dimension(WIDTH, HEIGHT);
+		Dimension maxSize = new Dimension(WIDTH, HEIGHT);
+		bg.add(new Box.Filler(minSize, prefSize, maxSize));
+		
+		frame.getContentPane().add(bg);
+		Dimension dim = Toolkit.getDefaultToolkit().getScreenSize();
+		frame.setLocation(dim.width/2-this.getSize().width/2, dim.height/2-this.getSize().height/2);	
+		frame.setPreferredSize(prefSize);
+		frame.pack();
+		frame.setVisible(true);
 	}
 }

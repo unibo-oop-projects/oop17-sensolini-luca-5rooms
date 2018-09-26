@@ -8,8 +8,8 @@ import java.util.Random;
 
 import game.AngryBall;
 import game.GunDirection;
-import game.GunRotation;
 import game.ID;
+import game.KillCount;
 import game.Player;
 import game.Timer;
 
@@ -59,11 +59,10 @@ public class MiniGameFactory {
 	public MiniGameImpl CubeInvaders(int difficulty){
 		MiniGameImpl game = new MiniGameImpl();
 		game.addObject(new Player(PWIDTH/2-32, PHEIGHT/2-32, ID.Player));
-		game.addObject(new Timer(PWIDTH/15, PHEIGHT/15, ID.GUI, false));
+		game.addObject(new Timer(PWIDTH/15, PHEIGHT/15, ID.GUI, false, 60));
 		Random rand = new Random();
-		int  n = rand.nextInt(1000) + 1;
 		for(int i = difficulty*2; i > 0; i--)
-			game.addObject(new AngryBall(rand.nextInt(800), rand.nextInt(700), ID.Enemy));
+			game.addObject(new AngryBall(rand.nextInt(600)+200, rand.nextInt(600)+200, ID.Enemy));
 		return game;
 	}
 	
@@ -71,17 +70,17 @@ public class MiniGameFactory {
 		MiniGameImpl game = new MiniGameImpl();
 		game.addObject(new Player(PWIDTH/2-32, PHEIGHT/2-32, ID.Player));
 		game.addObject(new GunDirection(PWIDTH/2-32, PHEIGHT/2-32, ID.Gun));
-		game.addObject(new Timer(PWIDTH/15, PHEIGHT/15, ID.GUI, false));
+		game.addObject(new Timer(PWIDTH/15, PHEIGHT/15, ID.GUI, true));
+		game.addObject(new KillCount(PWIDTH - PWIDTH/15, PHEIGHT/15, ID.GUI, difficulty*4));
 		Random rand = new Random();
-		int  n = rand.nextInt(1000) + 1;
 		for(int i = difficulty*4; i > 0; i--)
-			game.addObject(new AngryBall(rand.nextInt(800), rand.nextInt(700), ID.Enemy));
+			game.addObject(new AngryBall(rand.nextInt(600)+400, rand.nextInt(600)+400, ID.Enemy));
 		return game;
 	}
 	
 	public MiniGameImpl SimonSays(int difficulty){
 		MiniGameImpl game = new MiniGameImpl();
-		game.addObject(new game.SimonSays(0, 0, ID.GUI, difficulty));
+		//game.addObject(new game.SimonSays(0, 0, ID.GUI, difficulty));
 		return game;
 	}
 	

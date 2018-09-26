@@ -1,11 +1,11 @@
-package game;
+package view;
 
 import java.awt.Canvas;
 import java.awt.Dimension;
 
 import javax.swing.JFrame;
 
-import view.View;
+import game.Game;
 
 public class Window extends Canvas {
 

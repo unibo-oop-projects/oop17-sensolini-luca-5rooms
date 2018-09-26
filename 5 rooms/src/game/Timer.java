@@ -1,18 +1,13 @@
 package game;
 
-import java.awt.Color;
+
 import java.awt.Graphics;
-import java.awt.Image;
 import java.awt.Rectangle;
 import java.awt.event.MouseEvent;
-import java.awt.image.ImageObserver;
 
-import javax.swing.ImageIcon;
+
 
 public class Timer extends GameObject {
-	
-	private static final int CLOCK_WIDTH = 64;
-	private static final int CLOCK_HEIGHT = 64;
 	
 	private final boolean lose;
 	
@@ -50,7 +45,6 @@ public class Timer extends GameObject {
 
 	@Override
 	public void tick() {
-		
 		if(!stop){
 			time--;
 			if(time == 0 && lose) Controller.getInstance().FailState();
@@ -61,7 +55,8 @@ public class Timer extends GameObject {
 
 	@Override
 	public void render(Graphics g) {
-		g.drawString(String.valueOf(time/100), x, y);
+		if(lose) g.drawString("Time left : " + String.valueOf(time/100), x, y);
+		else g.drawString("Survive for : " + String.valueOf(time/100), x, y);
 	}
 
 	@Override

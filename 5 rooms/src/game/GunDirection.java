@@ -42,7 +42,6 @@ public class GunDirection extends GameObject {
 		this.y = (player.y + 1 + (Player.PHEIGHT /2)) + (int)(RADIUS * Math.sin(radians));
 		
 		if(timer > 0) timer--;
-		System.out.println(timer);
 	}
 
 	@Override
@@ -99,9 +98,7 @@ public class GunDirection extends GameObject {
 
 	@Override
 	public void mouseClicked(MouseEvent e) {
-		System.out.println("clicka");
 		if(timer <= 0){
-			System.out.println("spawn");
 			Controller.getInstance().addObject(new PlayerBullet(x, y, ID.Bullet, Math.cos(radians), Math.sin(radians)));
 			timer = COOLDOWN;
 		}

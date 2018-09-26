@@ -6,5 +6,6 @@ public enum ID {
 	Enemy(),
 	Bullet(),
 	Gun(),
-	GUI();
+	GUI(),
+	Particle();
 }

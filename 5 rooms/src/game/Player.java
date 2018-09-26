@@ -59,7 +59,8 @@ public class Player extends GameObject {
 	public void render(Graphics g) {
 		g.setColor(Color.white);
 		g.fillRect(x, y, PWIDTH, PHEIGHT);
-
+		g.setColor(Color.green);
+		g.fillRect(x,(int) (y - PHEIGHT * 1.1), (int)(PWIDTH * health / MAX_HEALTH) , PHEIGHT/4);
 	}
 	
 	public void keyPressed(int k){
@@ -113,6 +114,5 @@ public class Player extends GameObject {
 	
 	public void healthDecrease() {
 		health--;
-		System.out.println(health);
 	}
 }
