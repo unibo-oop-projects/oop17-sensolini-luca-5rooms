@@ -5,12 +5,16 @@ import java.awt.Rectangle;
 import java.awt.event.MouseEvent;
 
 public class KillCount extends GameObject implements Listener{
-	
+    /**
+	 * Counts the number of enemy kills, triggers a win if the goal is met
+	 */
+
+	private static ID id = ID.GUI;
 	private int goal;
 
-	public KillCount(int x, int y, ID id, int goal) {
+	public KillCount(int x, int y, int goal) {
 		super(x, y, id);
-		Controller.getInstance().listenDeletion(this);
+		Controller.getInstance().listenDeletion(this, ID.Enemy);
 		this.goal = goal;
 	}
 
@@ -25,44 +29,13 @@ public class KillCount extends GameObject implements Listener{
 	}
 
 	@Override
-	public void keyPressed(int k) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void keyReleased(int k) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void mouseDragged(MouseEvent e) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void mouseMoved(MouseEvent e) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
-	public void mouseClicked(MouseEvent e) {
-		// TODO Auto-generated method stub
-
-	}
-
-	@Override
 	public Rectangle getBounds() {
-		// TODO Auto-generated method stub
 		return null;
 	}
 
 	@Override
 	public void notification() {
-		goal--;
+		if(Controller.getInstance().getObject(id).contains(this)) goal--;
 	}
 
 }

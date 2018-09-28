@@ -1,7 +1,9 @@
 package view;
 import java.awt.*;
 import javax.swing.*;
-
+/**
+ * @author Rob Camick (https://tips4java.wordpress.com/2008/10/12/background-panel/)
+ */
 /*
  *  Support custom painting on a panel in the form of
  *

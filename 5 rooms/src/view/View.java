@@ -8,16 +8,15 @@ import java.awt.Toolkit;
 import java.awt.event.MouseListener;
 import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
-import java.awt.image.ImageObserver;
 import java.io.File;
 import java.io.IOException;
-
 import javax.imageio.ImageIO;
 import javax.swing.Box;
-import javax.swing.JFrame;
-
 import game.Controller;
 import game.KeyInput;
+import javax.swing.JFrame;
+
+
 
 public class View extends Canvas implements Runnable, ViewInterface{
 
@@ -39,7 +38,7 @@ public class View extends Canvas implements Runnable, ViewInterface{
 		this.controller = controller;
 		frame = new JFrame();
 		gameWindow = new Window(WIDTH, HEIGHT, "5 Rooms", this);
-		frame.add(gameWindow);
+		//frame.add(gameWindow);
 		gui = new GUIView();
 		input = new KeyInput(controller);
 		this.addKeyListener(input);
@@ -58,6 +57,7 @@ public class View extends Canvas implements Runnable, ViewInterface{
 		try{
 			//thread.join();
 			running = false;
+			hide();
 		}catch(Exception e){
 			e.printStackTrace();
 		}
@@ -98,6 +98,7 @@ public class View extends Canvas implements Runnable, ViewInterface{
 	
 	public void hide(){
 		gameWindow.setVisible(false);
+		gameWindow.hide();
 	}
 	
 	public void show(){

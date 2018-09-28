@@ -9,7 +9,6 @@ public class MiniGameImpl implements MiniGame {
 	
 	private final LinkedList<GameObject> gObjects = new LinkedList<GameObject>();
 
-	@Override
 	public int StartGame() {
 		gObjects.stream().forEach(o ->Controller.getInstance().addObject(o));
 		return 0;

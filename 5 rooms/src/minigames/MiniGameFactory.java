@@ -1,131 +1,51 @@
 package minigames;
 
-import java.util.EnumSet;
-import java.util.HashMap;
 import java.util.LinkedList;
-import java.util.Map;
-import java.util.Random;
+import minigames.MiniGameFactoryImpl.GAMES_ID;
 
-import game.AngryBall;
-import game.GunDirection;
-import game.ID;
-import game.KillCount;
-import game.Player;
-import game.Timer;
-
-public class MiniGameFactory {
-
-	private static final int PWIDTH = 640, PHEIGHT = PWIDTH / 12 * 9;
-	
-	public enum GAMES_ID{
-		
-		Cube_Invaders(0),
-		Cube_Destroyer(1),
-		//Simon_says(2),
-		;
-	     private static final Map<Integer,GAMES_ID> lookup 
-         = new HashMap<Integer,GAMES_ID>();
-
-	    static {
-	         for(GAMES_ID w : EnumSet.allOf(GAMES_ID.class))
-	              lookup.put(w.getCode(), w);
-	    }
-	
-	    private int code;
-	
-	    private GAMES_ID(int code) {
-	         this.code = code;
-	    }
-	
-	    public int getCode() { return code; }
-	
-	    public static GAMES_ID get(int code) { 
-	         return lookup.get(code); 
-	    }
-	}
-	
-	public void StartGame(GAMES_ID id, int difficulty){
-		if(id == GAMES_ID.Cube_Invaders) {
-			MiniGameImpl game = CreateGame(GAMES_ID.Cube_Invaders, difficulty);
-			game.StartGame();
-		}
-		if(id == GAMES_ID.Cube_Destroyer) {
-			MiniGameImpl game = CreateGame(GAMES_ID.Cube_Destroyer, difficulty);
-			game.StartGame();
-		}
-	}		
-
-	//SE VOLETE CREARE UN NUOVO GIOCO DOVETE CREARE UN METODO NUOVO COME QUESTO QUI SOTTO
-	public MiniGameImpl CubeInvaders(int difficulty){
-		MiniGameImpl game = new MiniGameImpl();
-		game.addObject(new Player(PWIDTH/2-32, PHEIGHT/2-32, ID.Player));
-		game.addObject(new Timer(PWIDTH/15, PHEIGHT/15, ID.GUI, false, 60));
-		Random rand = new Random();
-		for(int i = difficulty*2; i > 0; i--)
-			game.addObject(new AngryBall(rand.nextInt(600)+200, rand.nextInt(600)+200, ID.Enemy));
-		return game;
-	}
-	
-	public MiniGameImpl CubeDestroyer(int difficulty){
-		MiniGameImpl game = new MiniGameImpl();
-		game.addObject(new Player(PWIDTH/2-32, PHEIGHT/2-32, ID.Player));
-		game.addObject(new GunDirection(PWIDTH/2-32, PHEIGHT/2-32, ID.Gun));
-		game.addObject(new Timer(PWIDTH/15, PHEIGHT/15, ID.GUI, true));
-		game.addObject(new KillCount(PWIDTH - PWIDTH/15, PHEIGHT/15, ID.GUI, difficulty*4));
-		Random rand = new Random();
-		for(int i = difficulty*4; i > 0; i--)
-			game.addObject(new AngryBall(rand.nextInt(600)+400, rand.nextInt(600)+400, ID.Enemy));
-		return game;
-	}
-	
-	public MiniGameImpl SimonSays(int difficulty){
-		MiniGameImpl game = new MiniGameImpl();
-		//game.addObject(new game.SimonSays(0, 0, ID.GUI, difficulty));
-		return game;
-	}
-	
-	//UNA VOLTA CREATO UN NUOVO METODO DI GIOCO DOVETE AGGIUNGERE UNA CHIAMATA AD ESSO QUI SOTTO (switch == id)
-	public MiniGameImpl CreateGame(GAMES_ID id, int difficulty){
-		switch(id.ordinal()){
-		case 0:
-			return CubeInvaders(difficulty);
-		case 1:
-			return CubeDestroyer(difficulty);
-		case 2:
-			return SimonSays(difficulty);
-		default:
-			return CubeInvaders(difficulty);
-		}
-	}
-	
-	public LinkedList<String> allNames() {
-		LinkedList<String> names = new LinkedList<String>();
-		for (GAMES_ID ID : GAMES_ID.values()){
-			names.add(ID.toString());
-		}
-		return names;
-	}
-	
-	public LinkedList<MiniGame> increasingRecipe(boolean repeat) {
-
-		LinkedList<GAMES_ID> added = new LinkedList<GAMES_ID>();
-		LinkedList<MiniGame> games = new LinkedList<MiniGame>();
-		int difficulty = 1;
-		
-		int max = (GAMES_ID.values().length < 5) && !repeat? GAMES_ID.values().length : 5;
-
-		for (int i = max; i > 0; i--){
-			Random rand = new Random();
-			int  n = rand.nextInt(GAMES_ID.values().length);
-			
-			if(!repeat){
-				while (added.contains(GAMES_ID.get(n))){
-					n = rand.nextInt(GAMES_ID.values().length);
-				}
-			}//end of if
-			games.add(CreateGame(GAMES_ID.get(n), difficulty++));
-			added.add(GAMES_ID.get(n));
-		}//end of for
-		return games;
-	}
+public interface MiniGameFactory {
+    /**
+	 * This class stores and provides the recipes for all game types.
+	 */
+    /**
+	 * Creates and immediately loads a minigame into the controller
+	 * @param id of the minigame to be created
+	 * @param difficulty of the minigame
+	 */
+	public void StartGame(GAMES_ID id, int difficulty);
+    /**
+	 * Creates a MiniGameImpl object with the CubeInvaders recipe.Loading of the game must be manual.
+	 * @param difficulty
+	 * @return minigame
+	 */
+	public MiniGameImpl CubeInvaders(int difficulty);
+    /**
+	 * Creates a MiniGameImpl object with the CubeDestroyer recipe.Loading of the game must be manual.
+	 * @param difficulty
+	 * @return minigame
+	 */
+	public MiniGameImpl CubeDestroyer(int difficulty);
+    /**
+	 * Creates a MiniGameImpl object with the SimonSays recipe.Loading of the game must be manual.
+	 * @param difficulty
+	 * @return minigame
+	 */
+	public MiniGameImpl SimonSays(int difficulty);
+    /**
+	 * Creates a game object with the appropriate recipe for the id.Loading of the game must be manual.
+	 * @param id
+	 * @return minigame
+	 */
+	public MiniGameImpl CreateGame(GAMES_ID id, int difficulty);
+    /**
+	 * Gets a string list of all the game recipe known
+	 * @return string list
+	 */
+	public LinkedList<String> allNames();
+    /**
+	 * Creates a list of 5 minigames composed using a standard linear increasing difficulty (1 -> 5).
+	 * @param repeat, if true it allows the same minigame to appear more than once.if false the final game list lenght may be shorter than 5.
+	 * @return minigame list
+	 */
+	public LinkedList<MiniGame> increasingRecipe(boolean repeat);
 }

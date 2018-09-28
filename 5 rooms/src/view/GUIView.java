@@ -3,7 +3,6 @@ package view;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.image.BufferStrategy;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
@@ -12,10 +11,10 @@ import javax.imageio.ImageIO;
 import javax.swing.*;
 
 import game.Controller;
-import minigames.MiniGameFactory;
-import minigames.MiniGameFactory.GAMES_ID;
 
-public class GUIView extends JFrame {
+public class GUIView extends JFrame implements GuiViewInterface{
+	
+
 
 	private static final long serialVersionUID = 1L;
 	private static final String BGPATH = "img/base.png";

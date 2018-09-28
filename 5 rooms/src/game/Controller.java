@@ -1,37 +1,36 @@
 package game;
 
 import java.awt.event.MouseEvent;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.stream.Collectors;
-import audio.AudioPlayer;
 
 import minigames.MiniGame;
-import minigames.MiniGameFactory;
+import minigames.MiniGameFactoryImpl;
 import model.Model;
 import view.View;
 
 public class Controller {
-	
-	//singleton instance
+
+	// singleton instance
 	private static Controller INSTANCE = null;
-	private static String mainTheme = "/music/main.mp3";
-	
+
 	private View view;
-	private Model model;
-	private AudioPlayer audio;
-	
+    private Model model;
+
 	private LinkedList<GameObject> object = new LinkedList<GameObject>();
 	private LinkedList<MiniGame> games = new LinkedList<MiniGame>();
-	private LinkedList<Listener> deletionListeners = new LinkedList<Listener>();
+	private HashMap<ID, List<Listener>> deletionListeners = new HashMap<ID, List<Listener>>();
 	private boolean playing = false;
-	
+
 	private Controller(){
         if (INSTANCE != null){
             throw new RuntimeException("Use getInstance() method to get the single instance of this class.");
         } else {
-        	view = new View(this);
+        	
+      view = new View(this);
     		model = new Model(this);
     		//audio = new AudioPlayer(mainTheme);
     		view.hide();
@@ -43,7 +42,7 @@ public class Controller {
         	INSTANCE = new Controller();
         }
         return INSTANCE;
-    }
+  }
 	
 	public synchronized void addObject(GameObject o){
 		this.object.add(o);
@@ -51,19 +50,27 @@ public class Controller {
 	
 	public synchronized void removeObject(GameObject o){
 		this.object.remove(o);
-		if (o.id == ID.Enemy && playing)deletionListeners.stream().forEach(l -> l.notification());
+		//if (o.id == ID.Enemy && playing)deletionListeners.stream().forEach(l -> l.notification());
+		if(deletionListeners.containsKey(o.getId())){
+			deletionListeners.get(o.getId()).stream().forEach(l -> l.notification());
+		}
+		
 	}
 	
-	public List<GameObject> getObject(ID id) {
-		return new LinkedList<GameObject>(object.stream().filter(o -> o.id == id).collect(Collectors.toList()));
+	public void clear(){
+		object.clear();
+	}
+
+	public synchronized List<GameObject> getObject(ID id) {
+		return getAll().stream().filter(o -> o.id == id).collect(Collectors.toList());
 	}
 	
-	public List<GameObject> getAll(){
+	public synchronized List<GameObject> getAll(){
 		return new LinkedList<GameObject>(object.stream().collect(Collectors.toList()));
 	}
 	
-	public List<GameObject> getCollisionable(){
-		return new LinkedList<GameObject>(object.stream().filter(o -> o.getId() == ID.Player || o.getId() == ID.Enemy || o.getId() == ID.Bullet).collect(Collectors.toList()));
+	public synchronized List<GameObject> getCollisionable(){
+		return getAll().stream().filter(o -> o.getId() == ID.Player || o.getId() == ID.Enemy || o.getId() == ID.Bullet).collect(Collectors.toList());
 	}
 	
 	public void keyPressed(int key){
@@ -111,6 +118,7 @@ public class Controller {
 		if(games.isEmpty()){
 			view.start();
 			view.WinScreen();
+			view.stop();
 		} else {
 			MiniGame next = games.removeFirst();
 			next.StartGame();
@@ -122,10 +130,10 @@ public class Controller {
 	
 	public void FailState() {
 		playing = false;
-		object.clear();
+		clear();
 		games.clear();
 		System.out.println("GAME OVER");
-		MiniGameFactory factory = new MiniGameFactory();
+		MiniGameFactoryImpl factory = new MiniGameFactoryImpl();
 		addFromList(factory.increasingRecipe(true));
 		view.menuShow();
 		view.hide();
@@ -133,7 +141,7 @@ public class Controller {
 	
 	public void SuccessState() {
 		playing = false;
-		object.clear();
+		clear();
 		System.out.println("HAI VINTO!");
 		playNext();
 	}
@@ -146,8 +154,11 @@ public class Controller {
 		view.menuShow();
 	}
 
-	public void listenDeletion(Listener l){
-		deletionListeners.add(l);
+	public void listenDeletion(Listener l, ID id){
+		if(deletionListeners.get(id) == null){
+			deletionListeners.put(id, new LinkedList<Listener>());
+		}
+		deletionListeners.get(id).add(l);
 	}
 	
 	

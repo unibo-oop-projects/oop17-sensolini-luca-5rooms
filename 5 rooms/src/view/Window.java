@@ -10,7 +10,7 @@ import game.Game;
 public class Window extends Canvas {
 
 	/**
-	 * 
+	 * A simple class for creating windows.
 	 */
 	private static final long serialVersionUID = -7652399833422083103L;
 	
@@ -39,4 +39,5 @@ public class Window extends Canvas {
 		frame.setVisible(true);
 		view.start();
 	}
+
 }

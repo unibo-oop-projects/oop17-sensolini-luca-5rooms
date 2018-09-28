@@ -1,6 +1,7 @@
 package game;
 
-import minigames.MiniGameFactory;
+import minigames.MiniGameFactoryImpl;
+//import Junit.ControllerTest;
 
 public class Game {
 
@@ -8,7 +9,15 @@ public class Game {
 
 	public Game (){
 		controller = Controller.getInstance();
-		MiniGameFactory factory = new MiniGameFactory();
+		/*
+		ControllerTest test = new ControllerTest();
+		test.testGetInstance();
+		test.testFailState();
+		test.testAddObject();
+		test.testRemoveObject();
+		test.testSuccessState();
+		*/
+		MiniGameFactoryImpl factory = new MiniGameFactoryImpl();
 		controller.addFromList(factory.increasingRecipe(true));
 	}
 
