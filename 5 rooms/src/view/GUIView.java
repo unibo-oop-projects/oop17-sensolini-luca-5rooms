@@ -6,6 +6,7 @@ import java.awt.event.ActionListener;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.net.URL;
 
 import javax.imageio.ImageIO;
 import javax.swing.*;
@@ -43,7 +44,8 @@ public class GUIView extends JFrame implements GuiViewInterface{
 				
 		BufferedImage img = null;
 		try {
-		    img = ImageIO.read(new File(BGPATH));
+			URL url = GUIView.class.getResource("/base.png");
+			img = ImageIO.read(url);
 		} catch (IOException e) {
 		}
 		
@@ -100,6 +102,8 @@ public class GUIView extends JFrame implements GuiViewInterface{
 		startButton.setFont(new Font("Arial", Font.BOLD, 16));
 		scoreButton.setFont(new Font("Arial", Font.BOLD, 16));
 		quitButton.setFont(new Font("Arial", Font.BOLD, 16));
+		
+		scoreButton.setEnabled(false);
 		
 		JPanel subPanel = new JPanel(new GridBagLayout());
 		//subPanel.add(menuPanel, new GridBagConstraints());

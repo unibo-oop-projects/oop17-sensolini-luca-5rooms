@@ -4,16 +4,20 @@ import java.awt.Color;
 import java.awt.Graphics;
 import java.awt.Rectangle;
 import java.awt.event.MouseEvent;
+import java.util.Optional;
 
 public class AngryBall extends GameObject {
 	
+	/**
+	 * @author RealTutsGML (youtube)
+	**/
 	public static final int ENEMY_WIDTH = 24;
 	public static final int ENEMY_HEIGHT = 24;
 	
 	private static final double XSPEED = 1.5;
 	private static final double YSPEED = 1.5;
 	
-	private GameObject player;
+	private Optional<GameObject> player;
 
 	public AngryBall(int x, int y, ID id) {
 		super(x, y, id);
@@ -23,11 +27,12 @@ public class AngryBall extends GameObject {
 	@Override
 	public void tick() {
 		
-		if(player == null){
-			player = Controller.getInstance().getObject(ID.Player).get(0);
+		if (Controller.getInstance().getObject(ID.Player).stream().count() > 0){
+			player = Optional.of(Controller.getInstance().getObject(ID.Player).get(0));
+			if(player.isPresent()){ 
+				homeIn();
+			}
 		}
-		
-		homeIn();
 		x += velX;
 		y += velY;
 		//if(velX > 0) velX--;
@@ -53,11 +58,12 @@ public class AngryBall extends GameObject {
 	}
 	
 	private void homeIn() {
-		if(player.x > this.x) velX = XSPEED;
-		else if (player.x < this.x) velX = XSPEED * -1;
+		GameObject p = player.get();
+		if(p.x > this.x) velX = XSPEED;
+		else if (p.x < this.x) velX = XSPEED * -1;
 		
-		if(player.y > this.y) velY = YSPEED;
-		else if (player.y < this.y) velY = YSPEED * -1;
+		if(p.y > this.y) velY = YSPEED;
+		else if (p.y < this.y) velY = YSPEED * -1;
 	}
 
 	@Override

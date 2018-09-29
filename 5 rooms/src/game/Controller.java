@@ -112,7 +112,7 @@ public class Controller {
 	public void playNext()throws NoSuchElementException{
 		view.show();
 		view.menuHide();
-		System.out.println("Games left : " + games.size());
+		//System.out.println("Games left : " + games.size());
 		view.stop();
 		model.stop();
 		if(games.isEmpty()){
@@ -132,7 +132,7 @@ public class Controller {
 		playing = false;
 		clear();
 		games.clear();
-		System.out.println("GAME OVER");
+		//System.out.println("GAME OVER");
 		MiniGameFactoryImpl factory = new MiniGameFactoryImpl();
 		addFromList(factory.increasingRecipe(true));
 		view.menuShow();
@@ -142,7 +142,7 @@ public class Controller {
 	public void SuccessState() {
 		playing = false;
 		clear();
-		System.out.println("HAI VINTO!");
+		//System.out.println("HAI VINTO!");
 		playNext();
 	}
 	

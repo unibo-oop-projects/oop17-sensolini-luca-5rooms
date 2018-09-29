@@ -15,6 +15,7 @@ import javax.swing.Box;
 import game.Controller;
 import game.KeyInput;
 import javax.swing.JFrame;
+import javax.swing.WindowConstants;
 
 
 
@@ -122,7 +123,7 @@ public class View extends Canvas implements Runnable, ViewInterface{
 		frame = new JFrame();
 		BufferedImage img = null;
 		try {
-		    img = ImageIO.read(new File("img/win.png"));
+		    img = ImageIO.read(View.class.getResource("/win.png"));
 		} catch (IOException e) {
 		}
 		
@@ -137,6 +138,7 @@ public class View extends Canvas implements Runnable, ViewInterface{
 		frame.setLocation(dim.width/2-this.getSize().width/2, dim.height/2-this.getSize().height/2);	
 		frame.setPreferredSize(prefSize);
 		frame.pack();
+		frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
 		frame.setVisible(true);
 	}
 }
