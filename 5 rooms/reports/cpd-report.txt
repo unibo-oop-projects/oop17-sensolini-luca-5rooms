@@ -1,0 +1,88 @@
+Found a 10 line (68 tokens) duplication in the following files: 
+Starting at line 18 of /home/danysk/git/oop17-sensolini-luca-5rooms/5 rooms/src/view/Window.java
+Starting at line 30 of /home/danysk/git/oop17-sensolini-luca-5rooms/5 rooms/src/view/Window.java
+
+	public Window (int width, int height, String title, Game game){
+		JFrame frame = new JFrame(title);
+		frame.setPreferredSize(new Dimension(width, height));
+		frame.setMaximumSize(new Dimension(width, height));
+		frame.setMinimumSize(new Dimension(width, height));
+		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+		frame.setResizable(false);
+		frame.setLocationRelativeTo(null);
+		//frame.add(game);
+		frame.setVisible(true);
+=====================================================================
+Found a 35 line (66 tokens) duplication in the following files: 
+Starting at line 52 of /home/danysk/git/oop17-sensolini-luca-5rooms/5 rooms/src/game/PlayerBullet.java
+Starting at line 59 of /home/danysk/git/oop17-sensolini-luca-5rooms/5 rooms/src/game/Timer.java
+
+		g.fillRect(x, y, BULLET_WIDTH, BULLET_HEIGHT);
+	}
+
+	@Override
+	public void keyPressed(int k) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void keyReleased(int k) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void mouseDragged(MouseEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void mouseMoved(MouseEvent e) {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void mouseClicked(MouseEvent e) {
+		// TODO Auto-generated method stub
+	}
+
+	@Override
+	public Rectangle getBounds() {
+		return new Rectangle(x, y, BULLET_WIDTH, BULLET_HEIGHT);
+=====================================================================
+Found a 7 line (61 tokens) duplication in the following files: 
+Starting at line 46 of /home/danysk/git/oop17-sensolini-luca-5rooms/5 rooms/src/game/Player.java
+Starting at line 31 of /home/danysk/git/oop17-sensolini-luca-5rooms/5 rooms/src/game/PlayerBullet.java
+
+		for (int i = (int) Controller.getInstance().
+								getCollisionable().
+								stream().
+								filter(o -> o.id != ID.Player).
+								filter(o -> o.id != ID.Bullet).
+								filter(o -> getBounds().intersects(o.getBounds())).
+								count()
+=====================================================================
+Found a 17 line (50 tokens) duplication in the following files: 
+Starting at line 67 of /home/danysk/git/oop17-sensolini-luca-5rooms/5 rooms/src/game/AngryBall.java
+Starting at line 65 of /home/danysk/git/oop17-sensolini-luca-5rooms/5 rooms/src/game/PlayerBullet.java
+
+	}
+
+	@Override
+	public void mouseDragged(MouseEvent e) {
+	}
+
+	@Override
+	public void mouseMoved(MouseEvent e) {	
+	}
+
+	@Override
+	public void mouseClicked(MouseEvent e) {
+	}
+
+	@Override
+	public Rectangle getBounds() {
+		return new Rectangle(x, y, ENEMY_WIDTH, ENEMY_HEIGHT);

@@ -1,0 +1,7 @@
+minigames/MiniGameImpl.java:13 The method name minigames.MiniGameImpl.StartGame() doesn't start with a lower case letter [Of Concern(16), Normal confidence]
+view/View.java:122 The method name view.View.WinScreen() doesn't start with a lower case letter [Of Concern(16), Normal confidence]
+game/Timer.java:48 Unwritten field: game.Timer.stop [Of Concern(15), Low confidence]
+game/Controller.java:132 The method name game.Controller.FailState() doesn't start with a lower case letter [Of Concern(16), Normal confidence]
+game/Controller.java:143 The method name game.Controller.SuccessState() doesn't start with a lower case letter [Of Concern(16), Normal confidence]
+view/GUIView.java:82 view.GUIView$3.actionPerformed(ActionEvent) invokes System.exit(...), which shuts down the entire virtual machine [Of Concern(16), Normal confidence]
+game/Controller.java:41 Incorrect lazy initialization of static field game.Controller.INSTANCE in game.Controller.getInstance() [Troubling(14), Normal confidence]
